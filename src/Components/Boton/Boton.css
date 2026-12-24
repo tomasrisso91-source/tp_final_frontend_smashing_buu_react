@@ -2,15 +2,20 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: var(--espacio-2);
   /* 44px es una altura cómoda para tocar con el dedo. */
   min-height: 44px;
   padding: var(--espacio-2) var(--espacio-4);
   background-color: var(--ki);
   border: 1px solid var(--ki);
-  border-radius: 8px;
+  border-radius: 10px;
   color: var(--fondo);
-  font: inherit;
-  font-weight: bold;
+  font-family: var(--letra-titulos);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1.4;
+  text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
   transition: background-color 160ms ease;
@@ -18,7 +23,7 @@
 
 .boton:disabled {
   background-color: transparent;
-  border-color: var(--texto-suave);
+  border: 1px dashed var(--texto-suave);
   color: var(--texto-suave);
   cursor: not-allowed;
 }

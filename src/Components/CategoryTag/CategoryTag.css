@@ -1,0 +1,36 @@
+.category-tag {
+  /* Referencia para el aura y para la capa oscura. */
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  padding: var(--espacio-1) var(--espacio-3);
+  border: 1px solid rgb(255 197 49 / 50%);
+  border-radius: 20px;
+  color: var(--ki);
+  font-family: var(--letra-titulos);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.category-tag-rosa {
+  border-color: rgb(250 113 171 / 70%);
+}
+
+/* La etiqueta es más baja que un enlace del encabezado:
+   el aura se estira hacia arriba para que se vea igual. */
+.category-tag .ki-aura {
+  scale: 1 1.7;
+}
+
+/* Capa oscura entre el aura y el texto, para que se lea bien. */
+.category-tag::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: rgb(14 10 26 / 92%);
+  border-radius: 20px;
+}

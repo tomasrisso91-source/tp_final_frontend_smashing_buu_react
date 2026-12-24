@@ -1,4 +1,5 @@
 import { useContext, useState } from 'react'
+import { FaPlus } from 'react-icons/fa'
 import { CartContext } from '../../Context/CartContext'
 import Boton from '../Boton/Boton'
 import QuantitySelector from '../QuantitySelector/QuantitySelector'
@@ -55,7 +56,16 @@ function AddToCartButton({ producto }) {
               : `Agotado: ${producto.nombre}`
           }
         >
-          {producto.disponible ? 'Agregar' : 'Agotado'}
+          {producto.disponible ? (
+            <>
+              {/* El CSS muestra el + en el celular y "al pedido" con más lugar. */}
+              <FaPlus className="add-to-cart-icono" aria-hidden="true" />
+              Agregar
+              <span className="add-to-cart-resto">al pedido</span>
+            </>
+          ) : (
+            'Agotado'
+          )}
         </Boton>
       )}
     </div>

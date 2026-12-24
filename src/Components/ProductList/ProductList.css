@@ -5,7 +5,7 @@
   gap: var(--espacio-4);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 600px) {
   .product-list {
     gap: var(--espacio-5);
   }

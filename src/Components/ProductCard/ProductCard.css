@@ -1,52 +1,37 @@
-/* En el celular la tarjeta es horizontal: foto a la izquierda, datos a la derecha. */
+/* Foto arriba y datos abajo, en todas las pantallas. */
 .product-card {
   /* Es la referencia para la capa del enlace, que se estira hasta sus bordes. */
   position: relative;
   display: flex;
+  flex-direction: column;
   gap: var(--espacio-3);
-  /* Ocupa el renglón entero. */
+  /* En el celular ocupa el renglón entero. */
   flex: 0 1 100%;
   min-width: 0;
   padding: var(--espacio-3);
-  background-color: var(--fondo-2);
+  background-color: var(--vidrio);
   border: 1px solid var(--borde);
-  border-radius: 12px;
+  border-radius: 14px;
 }
 
-/* El aura crece con la fase. Papas y bebidas no tienen. */
-.product-card-fase-1 {
-  border-color: var(--violeta);
-}
-
-.product-card-fase-2 {
-  border-color: var(--ki);
-  box-shadow: 0 0 14px rgb(255 197 49 / 25%);
-}
-
-.product-card-fase-3 {
-  border-color: var(--rosa);
-  box-shadow:
-    0 0 8px rgb(250 113 171 / 40%),
-    0 0 24px rgb(250 113 171 / 22%);
-}
-
-/* Contiene la foto y, si corresponde, el aviso de agotado. */
+/* Marco de la foto. overflow recorta lo que se sale al agrandarla. */
 .product-card-marco {
   position: relative;
-  flex: 0 0 30%;
-  align-self: flex-start;
-  min-width: 0;
-  max-width: 160px;
+  overflow: hidden;
+  /* Un resplandor dorado abajo: se nota en las bebidas, sin fondo propio. */
+  background: radial-gradient(ellipse at 50% 120%, rgb(255 197 49 / 25%), transparent 60%)
+    var(--fondo-2);
+  border: 1px solid rgb(255 197 49 / 35%);
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgb(0 0 0 / 55%);
 }
 
 .product-card-foto {
   display: block;
   width: 100%;
   /* Todas las fotos ocupan el mismo espacio. */
-  aspect-ratio: 1 / 1;
-  /* cover llena el cuadrado: recorta apenas los costados de la foto. */
+  aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: 8px;
 }
 
 /* Las botellas son altas y angostas: contain las muestra enteras. */
@@ -65,28 +50,41 @@
   left: 50%;
   transform: translate(-50%, -50%);
   margin: 0;
-  padding: var(--espacio-1) var(--espacio-2);
+  padding: var(--espacio-1) var(--espacio-3);
   background-color: var(--texto);
   border-radius: 8px;
   color: var(--fondo);
-  font-size: 0.8125rem;
   font-weight: bold;
-  /* Evita que la palabra se parta en fotos chicas. */
-  white-space: nowrap;
 }
 
+/* Crece para que las tarjetas de un mismo renglón terminen parejas. */
 .product-card-datos {
   display: flex;
   flex-direction: column;
   flex: 1;
-  min-width: 0;
   gap: var(--espacio-2);
+}
+
+/* Nombre a la izquierda y etiqueta a la derecha. Si no entran, la etiqueta baja. */
+.product-card-cabeza {
+  /* Junto con el z-index de la etiqueta, deja el aura detrás del nombre. */
+  isolation: isolate;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+}
+
+.product-card-cabeza .category-tag {
+  z-index: -1;
 }
 
 .product-card-nombre {
   margin: 0;
-  font-size: 1.125rem;
-  line-height: 1.3;
+  font-family: var(--letra-marca);
+  font-size: 1.375rem;
+  line-height: 1.2;
 }
 
 .product-card-enlace {
@@ -99,14 +97,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: 11px;
-}
-
-/* Solo con mouse: en el celular, el color quedaría pegado después de tocar. */
-@media (hover: hover) {
-  .product-card-enlace:hover {
-    color: var(--ki);
-  }
+  border-radius: 13px;
 }
 
 /* Con el teclado, el marco se dibuja alrededor de toda la tarjeta. */
@@ -120,23 +111,30 @@
 }
 
 .product-card-medallones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-1) var(--espacio-3);
   margin: 0;
   font-size: 0.9375rem;
   font-weight: 600;
 }
 
+.product-card-papas {
+  padding: 1px var(--espacio-2);
+  border: 1px solid rgb(255 197 49 / 50%);
+  border-radius: 20px;
+  color: var(--ki);
+  font-size: 0.8125rem;
+}
+
 .product-card-descripcion {
-  /* Muestra dos renglones y corta con puntos suspensivos.
-     El texto completo está en la página del producto. */
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
   margin: 0;
   color: var(--texto-suave);
   font-size: 0.9375rem;
 }
 
+/* En el celular, precio y botón van en el mismo renglón. */
 .product-card-compra {
   display: flex;
   flex-wrap: wrap;
@@ -150,7 +148,8 @@
 
 .product-card-precio {
   margin: 0;
-  font-size: 1.125rem;
+  color: var(--rosa);
+  font-size: 1.375rem;
   font-weight: bold;
 }
 
@@ -159,50 +158,21 @@
   position: relative;
 }
 
-/* Con más lugar la tarjeta es vertical: foto arriba y dos por renglón.
-   A la mitad se le descuenta su parte del espacio entre tarjetas. */
-@media (min-width: 768px) {
+/* Dos por renglón. A la mitad se le descuenta su parte
+   del espacio entre tarjetas. El botón pasa abajo del precio. */
+@media (min-width: 600px) {
   .product-card {
     flex-basis: calc(50% - 12px);
+    padding: var(--espacio-4);
+  }
+
+  .product-card-compra {
     flex-direction: column;
-    gap: var(--espacio-4);
-    padding: 0 0 var(--espacio-4);
-  }
-
-  .product-card-marco {
-    flex: none;
-    width: 100%;
-    max-width: none;
-  }
-
-  .product-card-foto {
-    aspect-ratio: 4 / 3;
-    object-fit: contain;
-    border-radius: 11px 11px 0 0;
-    /* Esfuma el borde de abajo para que se funda con la tarjeta. */
-    mask-image: linear-gradient(black 78%, transparent);
-  }
-
-  /* Las botellas ya tienen fondo transparente. */
-  .product-card-bebidas .product-card-foto {
-    mask-image: none;
-  }
-
-  .product-card-datos {
-    gap: var(--espacio-2);
-    padding: 0 var(--espacio-4);
-  }
-
-  .product-card-nombre {
-    font-size: 1.25rem;
-  }
-
-  .product-card-descripcion {
-    font-size: 1rem;
+    align-items: stretch;
   }
 
   .product-card-precio {
-    font-size: 1.5rem;
+    font-size: 1.625rem;
   }
 }
 
@@ -217,5 +187,53 @@
 @media (min-width: 1240px) {
   .product-card {
     flex-basis: calc(25% - 18px);
+  }
+}
+
+/* Solo con mouse: en el celular, el efecto quedaría pegado después de tocar. */
+@media (hover: hover) {
+  .product-card:hover {
+    border-color: var(--ki);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 35%);
+  }
+}
+
+/* Con mouse y sin "menos movimiento": la tarjeta sube, la foto
+   se agranda apenas y un reflejo de luz la cruza. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .product-card {
+    transition:
+      transform 300ms var(--curva),
+      border-color 300ms ease,
+      box-shadow 300ms ease;
+  }
+
+  .product-card-foto {
+    transition: transform 500ms var(--curva);
+  }
+
+  /* El reflejo: una franja clara e inclinada que espera afuera del marco. */
+  .product-card-marco::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 18%), transparent);
+    transform: skewX(-20deg);
+    transition: left 700ms ease;
+  }
+
+  .product-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .product-card:hover .product-card-foto {
+    transform: scale(1.06);
+  }
+
+  .product-card:hover .product-card-marco::after {
+    left: 125%;
   }
 }

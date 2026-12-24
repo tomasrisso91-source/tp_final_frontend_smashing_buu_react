@@ -1,9 +1,9 @@
 import { useSearchParams } from 'react-router'
 import EmptyMessage from '../../Components/EmptyMessage/EmptyMessage'
 import Hero from '../../Components/Hero/Hero'
-import MenuSection from '../../Components/MenuSection/MenuSection'
+import ProductList from '../../Components/ProductList/ProductList'
 import SearchBar from '../../Components/SearchBar/SearchBar'
-import { categorias, productos } from '../../data/productos'
+import { productos } from '../../data/productos'
 import useScrollToMenu from '../../hooks/useScrollToMenu'
 import useScrollToTop from '../../hooks/useScrollToTop'
 import { filtrarProductos } from '../../utils/filtrarProductos'
@@ -35,21 +35,6 @@ function MenuScreen() {
     setSearchParams(nuevosParametros, { replace: true })
   }
 
-  // Una sección por categoría. Las que quedaron sin productos no se muestran.
-  const secciones = []
-
-  for (const { id, nombre } of categorias) {
-    const productosDeCategoria = productosFiltrados.filter(
-      (producto) => producto.categoriaId === id,
-    )
-
-    if (productosDeCategoria.length > 0) {
-      secciones.push(
-        <MenuSection key={id} nombre={nombre} productos={productosDeCategoria} />,
-      )
-    }
-  }
-
   return (
     <main>
       <Hero />
@@ -58,13 +43,13 @@ function MenuScreen() {
         <h2 className="menu-screen-titulo">Nuestro menú</h2>
         <SearchBar valor={buscar} onCambiar={cambiarBusqueda} />
       </div>
-      {secciones.length === 0 ? (
+      {productosFiltrados.length === 0 ? (
         <EmptyMessage
           texto="No encontramos productos con ese filtro."
           textoEnlace="Ver todo el menú"
         />
       ) : (
-        secciones
+        <ProductList productos={productosFiltrados} />
       )}
     </main>
   )

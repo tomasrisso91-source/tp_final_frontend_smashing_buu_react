@@ -1,13 +1,50 @@
 /* Mide el mismo alto con "Agregar" que con − y +: así nada se mueve al tocarlo. */
 .add-to-cart {
   display: flex;
-  align-items: center;
-  min-height: 44px;
+  width: 140px;
+  min-height: 46px;
 }
 
-/* Y el mismo ancho que el control − 1 +. */
+/* Y el mismo ancho: los dos ocupan todo el lugar. */
+.add-to-cart .boton,
+.add-to-cart .quantity-selector {
+  width: 100%;
+}
+
+/* En el celular son redondeados, como una píldora. */
+.add-to-cart .boton,
+.add-to-cart .quantity-selector,
+.add-to-cart .quantity-selector-boton {
+  border-radius: 23px;
+}
+
 .add-to-cart .boton {
-  width: 120px;
+  padding: var(--espacio-2);
+}
+
+.add-to-cart-resto {
+  display: none;
+}
+
+/* Con más lugar ocupa todo el ancho y el texto va completo. */
+@media (min-width: 600px) {
+  .add-to-cart {
+    width: 100%;
+  }
+
+  .add-to-cart .boton,
+  .add-to-cart .quantity-selector,
+  .add-to-cart .quantity-selector-boton {
+    border-radius: 10px;
+  }
+
+  .add-to-cart-icono {
+    display: none;
+  }
+
+  .add-to-cart-resto {
+    display: inline;
+  }
 }
 
 /* @starting-style dice cómo está al aparecer: transparente y un poco más chico.
