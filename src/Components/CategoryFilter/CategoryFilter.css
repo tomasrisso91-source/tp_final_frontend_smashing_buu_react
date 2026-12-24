@@ -7,10 +7,8 @@
 }
 
 .category-filter-enlace {
-  /* Referencia para el aura y para la línea de abajo. */
+  /* Referencia para la línea de abajo. */
   position: relative;
-  /* Encierra el aura: queda detrás del texto, pero delante del encabezado. */
-  isolation: isolate;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -30,8 +28,6 @@
 /* order las pasa al segundo renglón: las tres fases quedan juntas. */
 .category-filter-fase {
   order: 1;
-  color: #fff3c4;
-  text-shadow: 0 1px 3px black;
 }
 
 .category-filter-tamano {

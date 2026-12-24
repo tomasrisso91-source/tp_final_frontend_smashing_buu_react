@@ -7,7 +7,7 @@
 @font-face {
   font-family: 'Inter';
   src: url('/fonts/inter.woff2') format('woff2');
-  font-weight: 400 700;
+  font-weight: 400 800;
   font-display: swap;
 }
 
@@ -21,7 +21,15 @@
 @font-face {
   font-family: 'Rajdhani';
   src: url('/fonts/rajdhani.woff2') format('woff2');
-  font-weight: 500 700;
+  font-weight: 600;
+  font-display: swap;
+}
+
+/* Rajdhani trae un archivo por grosor: este es el de los nombres. */
+@font-face {
+  font-family: 'Rajdhani';
+  src: url('/fonts/rajdhani-gruesa.woff2') format('woff2');
+  font-weight: 700;
   font-display: swap;
 }
 
@@ -43,10 +51,11 @@
 
   /* Si la primera letra no carga, se usa la que sigue. */
   --letra-titulos: 'Orbitron', system-ui, sans-serif;
-  --letra-marca: 'Rajdhani', system-ui, sans-serif; /* menú, botones y datos cortos */
+  --letra-marca: 'Rajdhani', system-ui, sans-serif; /* categorías, nombres y datos cortos */
   --letra-textos: 'Inter', system-ui, 'Segoe UI', sans-serif;
 
-  /* Espacios: todos los márgenes y rellenos salen de estas seis medidas. */
+  /* Espacios: los márgenes y rellenos salen de estas seis medidas,
+     salvo algún ajuste fino de 1 o 2px. */
   --espacio-1: 4px;
   --espacio-2: 8px;
   --espacio-3: 12px;

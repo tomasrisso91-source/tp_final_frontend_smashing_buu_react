@@ -1,6 +1,5 @@
 import { Link, useLocation, useSearchParams } from 'react-router'
 import { categorias } from '../../data/productos'
-import KiAura from '../KiAura/KiAura'
 import './CategoryFilter.css'
 
 // Enlaces a cada categoría. No guarda cuál está elegida: la lee de la dirección.
@@ -38,8 +37,6 @@ function CategoryFilter() {
         state={{ irAlMenu: true }}
         aria-current={estaEnElMenu && id === elegida ? 'page' : undefined}
       >
-        {/* Papas y bebidas no tienen fase: no llevan aura. */}
-        {fase && <KiAura fase={fase} />}
         {/* El espacio evita que el lector de pantalla lea "SimpleFase 1". */}
         {tamano && <span className="category-filter-tamano">{tamano} </span>}
         {nombre}

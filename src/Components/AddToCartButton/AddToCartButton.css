@@ -38,6 +38,12 @@
     border-radius: 10px;
   }
 
+  .add-to-cart .boton {
+    gap: 0.4em;
+    font-size: 0.85rem;
+    letter-spacing: 1.75px;
+  }
+
   .add-to-cart-icono {
     display: none;
   }

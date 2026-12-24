@@ -65,7 +65,7 @@
 .footer-icono {
   flex-shrink: 0;
   /* Lo alinea con el primer renglón del texto. */
-  margin-top: 4px;
+  margin-top: var(--espacio-1);
   color: var(--ki);
 }
 

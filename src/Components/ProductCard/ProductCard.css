@@ -10,6 +10,17 @@
   min-width: 0;
   padding: var(--espacio-3);
   background-color: var(--vidrio);
+  /* Reflejo: una franja de luz inclinada, en un fondo tres veces más ancho
+     que la tarjeta. En reposo solo asoma en la esquina de arriba. */
+  background-image: linear-gradient(
+    110deg,
+    transparent 45%,
+    rgb(255 255 255 / 14%) 50%,
+    transparent 55%
+  );
+  background-position: 90% 0;
+  background-size: 300% 100%;
+  background-repeat: no-repeat;
   border: 1px solid var(--borde);
   border-radius: 14px;
 }
@@ -32,6 +43,19 @@
   /* Todas las fotos ocupan el mismo espacio. */
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  /* Un poco más de contraste y color, para que la comida se luzca. */
+  filter: contrast(1.06) saturate(1.1);
+}
+
+/* Capa sobre la foto: brillo dorado abajo y bordes más oscuros. */
+.product-card-marco::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse at 50% 120%, rgb(255 197 49 / 20%), transparent 55%),
+    radial-gradient(ellipse at center, transparent 65%, rgb(5 6 15 / 45%));
 }
 
 /* Las botellas son altas y angostas: contain las muestra enteras. */
@@ -44,7 +68,8 @@
 }
 
 .product-card-aviso {
-  /* Lo ubica en el centro de la foto. */
+  /* Lo ubica en el centro de la foto, encima de la capa. */
+  z-index: 1;
   position: absolute;
   top: 50%;
   left: 50%;
@@ -67,8 +92,6 @@
 
 /* Nombre a la izquierda y etiqueta a la derecha. Si no entran, la etiqueta baja. */
 .product-card-cabeza {
-  /* Junto con el z-index de la etiqueta, deja el aura detrás del nombre. */
-  isolation: isolate;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -76,14 +99,10 @@
   gap: var(--espacio-2);
 }
 
-.product-card-cabeza .category-tag {
-  z-index: -1;
-}
-
 .product-card-nombre {
   margin: 0;
   font-family: var(--letra-marca);
-  font-size: 1.375rem;
+  font-size: 1.3125rem;
   line-height: 1.2;
 }
 
@@ -132,7 +151,7 @@
   margin: 0;
   color: var(--rosa);
   font-size: 1.375rem;
-  font-weight: bold;
+  font-weight: 800;
 }
 
 /* Va por encima de la capa del enlace. */
@@ -146,6 +165,10 @@
   .product-card {
     flex-basis: calc(50% - 12px);
     padding: var(--espacio-4);
+  }
+
+  .product-card-datos {
+    gap: var(--espacio-3);
   }
 
   .product-card-compra {
@@ -187,6 +210,7 @@
     transition:
       transform 300ms var(--curva),
       border-color 300ms ease,
+      background-position 700ms ease,
       box-shadow 300ms ease;
   }
 
@@ -200,6 +224,7 @@
     position: absolute;
     top: 0;
     left: -75%;
+    z-index: 1;
     width: 50%;
     height: 100%;
     background: linear-gradient(90deg, transparent, rgb(255 255 255 / 18%), transparent);
@@ -208,6 +233,7 @@
   }
 
   .product-card:hover {
+    background-position: 0 0;
     transform: translateY(-4px);
   }
 

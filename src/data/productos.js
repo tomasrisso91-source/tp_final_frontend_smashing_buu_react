@@ -1,7 +1,7 @@
 // Datos fijos de la tienda. No cambian mientras se usa la página,
 // por eso son un archivo común y no un estado.
 
-// Las fases tienen dos datos más: el número, que elige el aura,
+// Las fases tienen dos datos más: el número, que elige su estilo,
 // y el tamaño, que explica la fase a quien no vio la serie.
 export const categorias = [
   { id: 'fase-1', nombre: 'Fase 1', fase: 1, tamano: 'Simple' },
