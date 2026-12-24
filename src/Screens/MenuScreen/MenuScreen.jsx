@@ -1,10 +1,10 @@
 import { useSearchParams } from 'react-router'
-import CategoryFilter from '../../Components/CategoryFilter/CategoryFilter'
 import EmptyMessage from '../../Components/EmptyMessage/EmptyMessage'
 import Hero from '../../Components/Hero/Hero'
 import MenuSection from '../../Components/MenuSection/MenuSection'
 import SearchBar from '../../Components/SearchBar/SearchBar'
 import { categorias, productos } from '../../data/productos'
+import useScrollToMenu from '../../hooks/useScrollToMenu'
 import useScrollToTop from '../../hooks/useScrollToTop'
 import { filtrarProductos } from '../../utils/filtrarProductos'
 import './MenuScreen.css'
@@ -18,20 +18,20 @@ function MenuScreen() {
   // get devuelve null si el parámetro no está: en ese caso se usa ''.
   const categoria = searchParams.get('categoria') ?? ''
   const buscar = searchParams.get('buscar') ?? ''
+  const menuRef = useScrollToMenu()
   const productosFiltrados = filtrarProductos(productos, categoria, buscar)
 
-  function cambiarFiltro(nombre, valor) {
-    // Copia los parámetros para cambiar uno sin perder el otro.
+  function cambiarBusqueda(texto) {
+    // Copia los parámetros para cambiar la búsqueda sin perder la categoría.
     const nuevosParametros = new URLSearchParams(searchParams)
 
-    if (valor === '') {
-      nuevosParametros.delete(nombre)
+    if (texto === '') {
+      nuevosParametros.delete('buscar')
     } else {
-      nuevosParametros.set(nombre, valor)
+      nuevosParametros.set('buscar', texto)
     }
 
-    // replace evita que cada letra o categoría sume un paso al botón Atrás:
-    // al tocarlo se vuelve a la página anterior, no al filtro anterior.
+    // replace evita que cada letra sume un paso al botón Atrás.
     setSearchParams(nuevosParametros, { replace: true })
   }
 
@@ -53,15 +53,11 @@ function MenuScreen() {
   return (
     <main>
       <Hero />
-      <div className="menu-screen-encabezado">
-        <h2 className="menu-screen-titulo">Menú</h2>
-        <SearchBar valor={buscar} onCambiar={(texto) => cambiarFiltro('buscar', texto)} />
+      {/* id="menu" es el destino del botón "Elegí tu burger" de la portada. */}
+      <div className="menu-screen-encabezado" id="menu" ref={menuRef}>
+        <h2 className="menu-screen-titulo">Nuestro menú</h2>
+        <SearchBar valor={buscar} onCambiar={cambiarBusqueda} />
       </div>
-      <CategoryFilter
-        categorias={categorias}
-        seleccionada={categoria}
-        onCambiar={(id) => cambiarFiltro('categoria', id)}
-      />
       {secciones.length === 0 ? (
         <EmptyMessage
           texto="No encontramos productos con ese filtro."

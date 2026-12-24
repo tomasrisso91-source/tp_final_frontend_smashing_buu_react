@@ -1,40 +1,89 @@
+/* En el celular, tres por renglón. */
 .category-filter {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--espacio-3) var(--espacio-2);
+  justify-items: center;
+}
+
+.category-filter-enlace {
+  /* Referencia para el aura y para la línea de abajo. */
+  position: relative;
+  /* Encierra el aura: queda detrás del texto, pero delante del encabezado. */
+  isolation: isolate;
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--espacio-2);
-  margin-bottom: var(--espacio-5);
-}
-
-.category-filter-boton {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* 44px es una altura cómoda para tocar con el dedo. */
   min-height: 44px;
-  padding: var(--espacio-2) var(--espacio-3);
-  background-color: transparent;
-  border: 1px solid var(--texto-suave);
-  border-radius: 24px;
   color: var(--texto-suave);
-  font: inherit;
-  font-size: 0.9375rem;
-  cursor: pointer;
+  font-family: var(--letra-marca);
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  line-height: 1.2;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
-/* aria-pressed marca la categoría elegida. */
-.category-filter-boton[aria-pressed='true'] {
+/* order las pasa al segundo renglón: las tres fases quedan juntas. */
+.category-filter-fase {
+  order: 1;
+  color: #fff3c4;
+  text-shadow: 0 1px 3px black;
+}
+
+.category-filter-tamano {
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+}
+
+/* aria-current marca la categoría elegida: amarillo y con una línea abajo. */
+.category-filter-enlace[aria-current] {
+  color: var(--ki);
+}
+
+.category-filter-enlace[aria-current]::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
   background-color: var(--ki);
-  border-color: var(--ki);
-  color: var(--fondo);
-  font-weight: bold;
+  box-shadow: var(--brillo-ki);
 }
 
 @media (hover: hover) {
-  .category-filter-boton[aria-pressed='false']:hover {
-    border-color: var(--texto);
-    color: var(--texto);
+  .category-filter-enlace:hover {
+    color: var(--ki);
   }
 }
 
+/* Con más lugar van todas en un renglón: "Simple · Fase 1". */
 @media (min-width: 768px) {
-  .category-filter-boton {
-    padding: var(--espacio-2) var(--espacio-4);
-    font-size: 1rem;
+  .category-filter {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+  }
+
+  .category-filter-enlace {
+    flex-direction: row;
+  }
+
+  .category-filter-fase {
+    order: 0;
+  }
+
+  .category-filter-tamano {
+    font-size: 1em;
+    letter-spacing: inherit;
+  }
+
+  .category-filter-tamano::after {
+    content: '·';
+    margin-right: 0.4em;
   }
 }

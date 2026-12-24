@@ -1,15 +1,28 @@
-/* Título y buscador en el mismo renglón: el buscador se va a la derecha. */
+/* Título y buscador en el mismo renglón: el buscador se va a la derecha.
+   Si no entran, el buscador baja. */
 .menu-screen-encabezado {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--espacio-4);
-  margin-bottom: var(--espacio-4);
+  gap: var(--espacio-3) var(--espacio-4);
+  margin-bottom: var(--espacio-5);
 }
 
 .menu-screen-titulo {
-  /* No se achica: en pantallas angostas cede lugar el buscador. */
-  flex-shrink: 0;
   margin: 0;
-  font-size: 1.75rem;
+  padding: var(--espacio-1) 0 var(--espacio-1) var(--espacio-3);
+  border-left: 3px solid var(--ki);
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-shadow: 0 0 12px rgb(255 197 49 / 40%);
+  text-transform: uppercase;
+}
+
+@media (min-width: 768px) {
+  .menu-screen-titulo {
+    font-size: 1.375rem;
+    letter-spacing: 3px;
+  }
 }

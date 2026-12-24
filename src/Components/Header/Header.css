@@ -1,15 +1,12 @@
 .header {
-  /* Queda pegado arriba al bajar, así siempre se ve el contador. */
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  padding: var(--espacio-2) var(--espacio-4);
-  background-color: var(--fondo-2);
+  padding: var(--espacio-2) var(--espacio-4) var(--espacio-3);
   border-bottom: 1px solid var(--borde);
 }
 
+/* Logo y pedido en el primer renglón; las categorías, abajo. */
 .header-contenido {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--espacio-3);
@@ -17,16 +14,27 @@
   margin: 0 auto;
 }
 
-.header-enlace {
+/* order las pasa al final: ocupan solas el segundo renglón. */
+.header-contenido .category-filter {
+  order: 1;
+  flex-basis: 100%;
+}
+
+.header-marca {
   display: flex;
   align-items: center;
   gap: var(--espacio-2);
+  min-height: 44px;
   text-decoration: none;
 }
 
 .header-logo {
   width: 40px;
   height: 40px;
+  border-radius: 50%;
+  box-shadow:
+    0 0 10px rgb(250 113 171 / 60%),
+    0 0 30px rgb(255 197 49 / 25%);
 }
 
 .header-nombre {
@@ -34,36 +42,127 @@
   font-family: var(--letra-titulos);
   font-size: 1rem;
   font-weight: 800;
-  line-height: 1.2;
+  letter-spacing: 1px;
+  text-shadow: var(--brillo-ki);
 }
 
-/* En el celular no se achica ni parte el texto en dos renglones. */
+.header-nombre-rosa {
+  color: var(--rosa);
+  text-shadow: var(--brillo-rosa);
+}
+
+/* No se achica ni parte el texto en dos renglones. */
 .header-pedido {
+  position: relative;
+  display: flex;
   flex-shrink: 0;
+  align-items: center;
+  gap: var(--espacio-2);
   min-height: 44px;
-  font-weight: bold;
+  padding: 0 var(--espacio-3);
+  border: 1px solid rgb(250 113 171 / 45%);
+  border-radius: 22px;
+  box-shadow: inset 0 0 10px rgb(250 113 171 / 25%);
+  color: var(--texto);
+  font-family: var(--letra-marca);
+  font-weight: 600;
+  text-decoration: none;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
+/* En el celular solo entran el ícono y el número. El texto se oculta
+   a la vista, pero el lector de pantalla lo sigue leyendo. */
+@media (max-width: 479px) {
+  .header-pedido-texto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
 .header-cantidad {
-  min-width: 28px;
+  min-width: 24px;
   padding: 0 var(--espacio-2);
-  line-height: 28px;
-  background-color: var(--ki);
-  border-radius: 14px;
+  line-height: 24px;
+  background-color: var(--rosa);
+  border-radius: 12px;
   color: var(--fondo);
+  font-family: var(--letra-textos);
+  font-size: 0.8125rem;
   font-weight: bold;
   text-align: center;
 }
 
-/* Con más lugar, el logo y el nombre se agrandan. */
+@media (hover: hover) {
+  .header-pedido:hover {
+    background-color: rgb(250 113 171 / 15%);
+    box-shadow: var(--brillo-rosa);
+  }
+}
+
 @media (min-width: 768px) {
+  .header {
+    /* Queda pegado arriba al bajar. En el celular no: ahí taparía mucho,
+       y el pedido está a mano en la barra de abajo. */
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    /* Deja ver lo que pasa por detrás, desenfocado. */
+    background-color: rgb(5 6 15 / 88%);
+    backdrop-filter: blur(12px);
+  }
+
+  .header-marca {
+    gap: var(--espacio-3);
+  }
+
   .header-logo {
-    width: 56px;
-    height: 56px;
+    width: 52px;
+    height: 52px;
   }
 
   .header-nombre {
     font-size: 1.5rem;
+    letter-spacing: 2px;
+  }
+
+  .header-pedido {
+    padding: 0 var(--espacio-4);
+    letter-spacing: 1.5px;
+  }
+}
+
+/* Entra todo en un renglón, en el mismo orden que en el código. */
+@media (min-width: 1240px) {
+  .header {
+    padding: var(--espacio-4);
+  }
+
+  .header-contenido {
+    gap: var(--espacio-5);
+  }
+
+  .header-contenido .category-filter {
+    order: 0;
+    flex-basis: auto;
+    margin-left: auto;
+  }
+}
+
+/* El logo late como un aura. */
+@media (prefers-reduced-motion: no-preference) {
+  .header-logo {
+    animation: header-aura 3s ease-in-out infinite;
+  }
+}
+
+@keyframes header-aura {
+  50% {
+    box-shadow:
+      0 0 18px rgb(250 113 171 / 90%),
+      0 0 60px rgb(255 197 49 / 50%);
   }
 }
