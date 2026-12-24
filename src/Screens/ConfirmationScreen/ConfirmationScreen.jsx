@@ -12,7 +12,7 @@ function ConfirmationScreen() {
 
   if (!pedido) {
     return (
-      <main className="confirmation">
+      <main>
         <ErrorMessage
           titulo="No hay un pedido confirmado"
           texto="Elegí tus productos y completá el formulario."
@@ -35,7 +35,7 @@ function ConfirmationScreen() {
   }
 
   return (
-    <main className="confirmation">
+    <main>
       <h1 className="confirmation-titulo">¡Pedido confirmado!</h1>
       <p>Gracias, {pedido.nombre}.</p>
       <p>

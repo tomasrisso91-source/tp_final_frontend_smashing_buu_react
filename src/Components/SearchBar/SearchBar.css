@@ -1,5 +1,45 @@
 .search-bar {
-  display: block;
+  position: relative;
+  flex: 1 1 180px;
+  min-width: 0;
+  max-width: 400px;
+}
+
+/* Oculta la etiqueta a la vista sin sacarla de la página:
+   con display: none el lector de pantalla tampoco la leería. */
+.search-bar-etiqueta {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.search-bar-icono {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
+  color: var(--texto-suave);
+  /* El clic pasa de largo y llega al campo. */
+  pointer-events: none;
+}
+
+.search-bar-input {
   width: 100%;
-  max-width: 480px;
+  min-height: 44px;
+  /* A la izquierda deja el lugar de la lupa. */
+  padding: var(--espacio-2) var(--espacio-3) var(--espacio-2) 44px;
+  background-color: var(--fondo-2);
+  border: 1px solid var(--texto-suave);
+  border-radius: 24px;
+  color: var(--texto);
+  font: inherit;
+  text-overflow: ellipsis;
+}
+
+.search-bar-input::placeholder {
+  color: var(--texto-suave);
+  opacity: 1;
 }

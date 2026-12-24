@@ -15,7 +15,7 @@ function ProductDetailScreen() {
 
   if (!producto) {
     return (
-      <main className="product-detail">
+      <main>
         <ErrorMessage
           titulo="Producto no encontrado"
           texto="Ese producto no está en nuestro menú."
@@ -25,7 +25,7 @@ function ProductDetailScreen() {
   }
 
   return (
-    <main className="product-detail">
+    <main>
       <Link to="/">Volver al menú</Link>
       <article className="product-detail-contenido">
         <img

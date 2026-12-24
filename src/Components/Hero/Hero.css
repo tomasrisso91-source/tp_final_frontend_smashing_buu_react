@@ -40,14 +40,18 @@
 
 @media (min-width: 768px) {
   .hero {
-    justify-content: center;
     gap: var(--espacio-6);
     margin-bottom: var(--espacio-4);
   }
 
-  /* Un ancho de base evita que el texto se estire y se aleje de la foto. */
+  /* Mitad y mitad: el texto arranca en el borde de la página
+     y la foto queda centrada en su mitad. */
   .hero-textos {
-    flex: 0 1 520px;
+    flex: 0 0 50%;
+  }
+
+  .hero-foto {
+    margin: 0 auto;
   }
 
   .hero-frase {

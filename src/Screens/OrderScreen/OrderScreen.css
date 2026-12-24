@@ -1,9 +1,3 @@
-.order-screen {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: var(--espacio-5) var(--espacio-4);
-}
-
 .order-screen-titulo {
   margin: var(--espacio-4) 0 var(--espacio-5);
 }
@@ -20,10 +14,6 @@
 /* En el celular va todo en una columna. Con más lugar, los productos quedan
    a la izquierda y el total con el formulario, a la derecha. */
 @media (min-width: 1024px) {
-  .order-screen {
-    max-width: 1280px;
-  }
-
   .order-screen-columnas {
     display: flex;
     align-items: flex-start;

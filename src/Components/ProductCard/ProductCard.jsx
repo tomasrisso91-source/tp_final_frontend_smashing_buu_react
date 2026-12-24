@@ -28,17 +28,20 @@ function ProductCard({ producto }) {
         {!producto.disponible && <p className="product-card-aviso">Agotado</p>}
       </div>
       <div className="product-card-datos">
-        <h3 className="product-card-nombre">
+        <h4 className="product-card-nombre">
           {/* El CSS estira este enlace: se puede tocar toda la tarjeta. */}
           <Link className="product-card-enlace" to={`/producto/${producto.id}`}>
             {producto.nombre}
           </Link>
-        </h3>
+        </h4>
         {/* Papas y bebidas no tienen medallones: no se dibuja nada. */}
         {producto.medallones && (
           <p className="product-card-medallones">{textoMedallones}</p>
         )}
-        <p className="product-card-descripcion">{producto.descripcion}</p>
+        {/* ?? usa lo de la derecha cuando lo de la izquierda no existe. */}
+        <p className="product-card-descripcion">
+          {producto.ingredientes ?? producto.descripcion}
+        </p>
         <div className="product-card-compra">
           <p className="product-card-precio">{formatearPrecio(producto.precio)}</p>
           <AddToCartButton producto={producto} />

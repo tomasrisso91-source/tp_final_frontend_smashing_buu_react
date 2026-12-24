@@ -2,7 +2,7 @@ import { useSearchParams } from 'react-router'
 import CategoryFilter from '../../Components/CategoryFilter/CategoryFilter'
 import EmptyMessage from '../../Components/EmptyMessage/EmptyMessage'
 import Hero from '../../Components/Hero/Hero'
-import ProductList from '../../Components/ProductList/ProductList'
+import MenuSection from '../../Components/MenuSection/MenuSection'
 import SearchBar from '../../Components/SearchBar/SearchBar'
 import { categorias, productos } from '../../data/productos'
 import { filtrarProductos } from '../../utils/filtrarProductos'
@@ -33,25 +33,40 @@ function MenuScreen() {
     setSearchParams(nuevosParametros, { replace: true })
   }
 
+  // Una sección por categoría. Las que quedaron sin productos no se muestran.
+  const secciones = []
+
+  for (const { id, nombre } of categorias) {
+    const productosDeCategoria = productosFiltrados.filter(
+      (producto) => producto.categoriaId === id,
+    )
+
+    if (productosDeCategoria.length > 0) {
+      secciones.push(
+        <MenuSection key={id} nombre={nombre} productos={productosDeCategoria} />,
+      )
+    }
+  }
+
   return (
-    <main className="menu-screen">
+    <main>
       <Hero />
-      <h2 className="menu-screen-titulo">Menú</h2>
-      <div className="menu-screen-filtros">
+      <div className="menu-screen-encabezado">
+        <h2 className="menu-screen-titulo">Menú</h2>
         <SearchBar valor={buscar} onCambiar={(texto) => cambiarFiltro('buscar', texto)} />
-        <CategoryFilter
-          categorias={categorias}
-          seleccionada={categoria}
-          onCambiar={(id) => cambiarFiltro('categoria', id)}
-        />
       </div>
-      {productosFiltrados.length === 0 ? (
+      <CategoryFilter
+        categorias={categorias}
+        seleccionada={categoria}
+        onCambiar={(id) => cambiarFiltro('categoria', id)}
+      />
+      {secciones.length === 0 ? (
         <EmptyMessage
           texto="No encontramos productos con ese filtro."
           textoEnlace="Ver todo el menú"
         />
       ) : (
-        <ProductList productos={productosFiltrados} />
+        secciones
       )}
     </main>
   )

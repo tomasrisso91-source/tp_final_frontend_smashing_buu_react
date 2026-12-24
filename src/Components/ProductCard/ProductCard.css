@@ -150,7 +150,6 @@
 
 .product-card-precio {
   margin: 0;
-  color: var(--ki);
   font-size: 1.125rem;
   font-weight: bold;
 }
@@ -158,11 +157,6 @@
 /* Va por encima de la capa del enlace. */
 .product-card .add-to-cart {
   position: relative;
-}
-
-/* Mide lo mismo que el control − 1 +: así nada se mueve al tocarlo. */
-.product-card .boton {
-  width: 120px;
 }
 
 /* Con más lugar la tarjeta es vertical: foto arriba y dos por renglón.

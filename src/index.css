@@ -60,6 +60,9 @@ html {
   scroll-padding-top: 120px;
   /* Y abajo, por la barra del pedido en el celular. */
   scroll-padding-bottom: 90px;
+  /* Reserva siempre el lugar de la barra de scroll: así el contenido
+     no se corre entre una página larga y una corta. */
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -70,6 +73,21 @@ body {
   line-height: 1.5;
   /* Corta las palabras muy largas para que no generen scroll horizontal. */
   overflow-wrap: anywhere;
+}
+
+/* Todas las páginas tienen el mismo ancho y el mismo margen:
+   al navegar, el borde izquierdo no se mueve. */
+main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--espacio-5) var(--espacio-4);
+}
+
+/* En pantallas muy grandes se ensancha, pero sigue centrado. */
+@media (min-width: 1600px) {
+  main {
+    max-width: 1600px;
+  }
 }
 
 /* Aunque haya poco contenido, la página llena la pantalla: así la barra

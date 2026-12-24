@@ -30,7 +30,7 @@ function OrderScreen() {
   }
 
   return (
-    <main className="order-screen">
+    <main>
       {/* Si está vacío, el aviso de abajo ya trae su botón al menú. */}
       {items.length > 0 && <Link to="/">Volver al menú</Link>}
       <h1 className="order-screen-titulo">Tu pedido</h1>

@@ -53,7 +53,6 @@
   min-width: 90px;
   /* El margen automático lo empuja a la derecha. */
   margin: 0 0 0 auto;
-  color: var(--ki);
   font-weight: bold;
   text-align: right;
 }

@@ -5,6 +5,11 @@
   min-height: 44px;
 }
 
+/* Y el mismo ancho que el control − 1 +. */
+.add-to-cart .boton {
+  width: 120px;
+}
+
 /* @starting-style dice cómo está al aparecer: transparente y un poco más chico.
    Desde ahí, transition lo lleva a su aspecto normal. */
 @media (prefers-reduced-motion: no-preference) {

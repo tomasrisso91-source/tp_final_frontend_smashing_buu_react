@@ -2,7 +2,6 @@
   display: flex;
   /* Las tarjetas que no entran en el renglón pasan al siguiente. */
   flex-wrap: wrap;
-  justify-content: center;
   gap: var(--espacio-4);
 }
 

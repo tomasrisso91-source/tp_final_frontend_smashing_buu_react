@@ -1,28 +1,15 @@
-.menu-screen {
-  /* En pantallas muy anchas el contenido no se estira: queda centrado. */
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: var(--espacio-5) var(--espacio-4);
+/* Título y buscador en el mismo renglón: el buscador se va a la derecha. */
+.menu-screen-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-4);
+  margin-bottom: var(--espacio-4);
 }
 
 .menu-screen-titulo {
-  margin: 0 0 var(--espacio-4);
+  /* No se achica: en pantallas angostas cede lugar el buscador. */
+  flex-shrink: 0;
+  margin: 0;
   font-size: 1.75rem;
-  text-align: center;
-}
-
-.menu-screen-filtros {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--espacio-4);
-  margin-bottom: var(--espacio-6);
-}
-
-/* En pantallas muy grandes se ensancha: siguen siendo 4 tarjetas por renglón,
-   pero más anchas. */
-@media (min-width: 1600px) {
-  .menu-screen {
-    max-width: 1600px;
-  }
 }
