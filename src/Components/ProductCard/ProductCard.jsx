@@ -6,7 +6,9 @@ import './ProductCard.css'
 // Muestra un solo producto. Lo recibe por props: el padre decide cuál es.
 function ProductCard({ producto }) {
   return (
-    <article className="product-card">
+    // La segunda clase cambia según la categoría, por ejemplo
+    // product-card-fase-3. Con ella, el CSS elige el aura.
+    <article className={`product-card product-card-${producto.categoriaId}`}>
       {/* La foto y el nombre llevan a la página del producto. */}
       <Link className="product-card-enlace" to={`/producto/${producto.id}`}>
         <img
@@ -15,7 +17,7 @@ function ProductCard({ producto }) {
           alt={`Foto de ${producto.nombre}`}
           loading="lazy"
         />
-        <h2 className="product-card-nombre">{producto.nombre}</h2>
+        <h3 className="product-card-nombre">{producto.nombre}</h3>
       </Link>
       <div className="product-card-datos">
         <p className="product-card-descripcion">{producto.descripcion}</p>

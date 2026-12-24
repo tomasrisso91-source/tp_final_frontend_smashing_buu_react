@@ -1,6 +1,7 @@
 import { Link, useSearchParams } from 'react-router'
 import CategoryFilter from '../../Components/CategoryFilter/CategoryFilter'
 import EmptyMessage from '../../Components/EmptyMessage/EmptyMessage'
+import Hero from '../../Components/Hero/Hero'
 import ProductList from '../../Components/ProductList/ProductList'
 import SearchBar from '../../Components/SearchBar/SearchBar'
 import { categorias, productos } from '../../data/productos'
@@ -34,7 +35,8 @@ function MenuScreen() {
 
   return (
     <main className="menu-screen">
-      <h1 className="menu-screen-titulo">Menú</h1>
+      <Hero />
+      <h2 className="menu-screen-titulo">Menú</h2>
       <div className="menu-screen-filtros">
         <SearchBar valor={buscar} onCambiar={(texto) => cambiarFiltro('buscar', texto)} />
         <CategoryFilter

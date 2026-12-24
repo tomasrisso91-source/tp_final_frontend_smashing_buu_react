@@ -1,0 +1,56 @@
+/* Texto y foto van lado a lado también en el celular:
+   así la portada queda baja y el menú se ve enseguida. */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.hero-textos {
+  flex: 1 1 56%;
+  min-width: 0;
+}
+
+.hero-titulo {
+  margin: 0 0 12px;
+  color: var(--ki);
+  /* El tamaño crece con la pantalla, entre un mínimo y un máximo. */
+  font-size: clamp(1.25rem, 0.6rem + 3.2vw, 3rem);
+  font-weight: 800;
+  /* Reparte las palabras para que los renglones queden parejos. */
+  text-wrap: balance;
+}
+
+.hero-frase {
+  max-width: 40ch;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.hero-foto {
+  flex: 0 1 44%;
+  min-width: 0;
+  max-width: 340px;
+  height: auto;
+  /* Esfuma los bordes de la foto para que se funda con el fondo. */
+  mask-image: radial-gradient(closest-side, black 72%, transparent 100%);
+}
+
+@media (min-width: 768px) {
+  .hero {
+    justify-content: center;
+    gap: 48px;
+    margin-bottom: 16px;
+  }
+
+  /* Un ancho de base evita que el texto se estire y se aleje de la foto. */
+  .hero-textos {
+    flex: 0 1 520px;
+  }
+
+  .hero-frase {
+    font-size: 1.25rem;
+  }
+}

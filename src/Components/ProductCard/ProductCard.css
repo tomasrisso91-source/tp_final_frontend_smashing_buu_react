@@ -5,8 +5,25 @@
   flex: 0 1 280px;
   overflow: hidden;
   background-color: var(--fondo-2);
-  border: 1px solid var(--violeta);
+  border: 1px solid var(--borde);
   border-radius: 12px;
+}
+
+/* El aura crece con la fase. Papas y bebidas no tienen. */
+.product-card-fase-1 {
+  border-color: var(--violeta);
+}
+
+.product-card-fase-2 {
+  border-color: var(--ki);
+  box-shadow: 0 0 14px rgb(255 197 49 / 25%);
+}
+
+.product-card-fase-3 {
+  border-color: var(--rosa);
+  box-shadow:
+    0 0 10px rgb(250 113 171 / 55%),
+    0 0 32px rgb(250 113 171 / 35%);
 }
 
 .product-card-enlace {
@@ -56,6 +73,6 @@
      queda alineado aunque las descripciones tengan distinto largo. */
   margin: auto 0 0;
   color: var(--ki);
-  font-size: 1.25rem;
+  font-size: 1.5rem;
   font-weight: bold;
 }

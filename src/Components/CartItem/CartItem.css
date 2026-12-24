@@ -21,6 +21,7 @@
 
 .cart-item-nombre {
   margin: 0;
+  font-family: var(--letra-textos);
   font-size: 1.125rem;
 }
 

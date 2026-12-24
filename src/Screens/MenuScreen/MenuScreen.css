@@ -6,7 +6,8 @@
 }
 
 .menu-screen-titulo {
-  margin: 0 0 24px;
+  margin: 0 0 16px;
+  font-size: 1.75rem;
   text-align: center;
 }
 
