@@ -20,6 +20,12 @@
   box-sizing: border-box;
 }
 
+html {
+  /* Al ir hasta un campo o enlace, deja lugar arriba
+     para que no lo tape el encabezado fijo. */
+  scroll-padding-top: 120px;
+}
+
 body {
   margin: 0;
   background-color: var(--fondo);
@@ -38,9 +44,10 @@ a {
   color: var(--ki);
 }
 
-/* Marca qué enlace o botón está elegido al navegar con el teclado. */
+/* Marca qué enlace, botón o campo está elegido al navegar con el teclado. */
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+input:focus-visible {
   outline: 3px solid var(--rosa);
   outline-offset: 3px;
 }

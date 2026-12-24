@@ -1,0 +1,39 @@
+.confirmation {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.confirmation-titulo {
+  margin: 0 0 16px;
+  color: var(--ki);
+}
+
+.confirmation-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 16px;
+  list-style: none;
+  background-color: var(--fondo-2);
+  border: 1px solid var(--violeta);
+  border-radius: 12px;
+}
+
+.confirmation-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.confirmation-subtotal {
+  /* El precio queda en un solo renglón. */
+  white-space: nowrap;
+}
+
+.confirmation-total {
+  color: var(--ki);
+  font-size: 1.5rem;
+  font-weight: bold;
+}

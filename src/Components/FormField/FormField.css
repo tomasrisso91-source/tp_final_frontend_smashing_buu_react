@@ -1,0 +1,25 @@
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-field-input {
+  width: 100%;
+  padding: 12px;
+  background-color: var(--fondo-2);
+  border: 1px solid var(--texto-suave);
+  border-radius: 8px;
+  color: var(--texto);
+  font: inherit;
+}
+
+/* aria-invalid se activa cuando el campo tiene un error. */
+.form-field-input[aria-invalid='true'] {
+  border-color: var(--rosa);
+}
+
+.form-field-error {
+  margin: 0;
+  color: var(--rosa);
+}

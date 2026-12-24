@@ -1,16 +1,27 @@
 import { useContext } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import CartItem from '../../Components/CartItem/CartItem'
 import CartSummary from '../../Components/CartSummary/CartSummary'
 import EmptyMessage from '../../Components/EmptyMessage/EmptyMessage'
+import OrderForm from '../../Components/OrderForm/OrderForm'
 import { CartContext } from '../../Context/CartContext'
 import useScrollToTop from '../../hooks/useScrollToTop'
 import './OrderScreen.css'
 
-// Página del pedido: muestra lo que hay en el carrito.
+// Página del pedido: el carrito y el formulario para confirmarlo.
 function OrderScreen() {
-  const { items, cantidadTotal, total } = useContext(CartContext)
+  const { items, cantidadTotal, total, vaciarCarrito } = useContext(CartContext)
+  const navigate = useNavigate()
   useScrollToTop()
+
+  // La llama el formulario cuando los datos son válidos.
+  function confirmarPedido(datos) {
+    // El pedido viaja junto con la navegación, en state.
+    navigate('/pedido/confirmado', {
+      state: { ...datos, items: items, total: total },
+    })
+    vaciarCarrito()
+  }
 
   const renglones = []
 
@@ -28,6 +39,7 @@ function OrderScreen() {
         <>
           <ul className="order-screen-lista">{renglones}</ul>
           <CartSummary cantidadTotal={cantidadTotal} total={total} />
+          <OrderForm onConfirmar={confirmarPedido} />
         </>
       )}
     </main>

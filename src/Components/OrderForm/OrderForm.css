@@ -1,0 +1,52 @@
+.order-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.order-form-titulo {
+  margin: 0;
+}
+
+.order-form-entrega {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  /* El navegador le pone un ancho mínimo: sin esto podría desbordar. */
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--texto-suave);
+  border-radius: 8px;
+}
+
+.order-form-opcion {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.order-form-opcion input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--ki);
+}
+
+.order-form-boton {
+  padding: 12px 24px;
+  background-color: var(--ki);
+  border: 1px solid var(--ki);
+  border-radius: 8px;
+  color: var(--fondo);
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.order-form-boton:hover {
+  background-color: var(--texto);
+}

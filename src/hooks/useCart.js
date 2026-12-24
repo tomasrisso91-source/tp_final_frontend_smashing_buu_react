@@ -37,6 +37,10 @@ function useCart() {
     setCarrito(carrito.filter((elemento) => elemento.id !== id))
   }
 
+  function vaciarCarrito() {
+    setCarrito([])
+  }
+
   // Lo que sigue no se guarda en el estado: se calcula cada vez a partir
   // del carrito, así nunca puede quedar distinto.
   const items = []
@@ -59,6 +63,7 @@ function useCart() {
     agregarProducto,
     cambiarCantidad,
     quitarProducto,
+    vaciarCarrito,
   }
 }
 

@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router'
 import Header from './Components/Header/Header'
 import { ProductDetailContextProvider } from './Context/ProductDetailContext'
+import ConfirmationScreen from './Screens/ConfirmationScreen/ConfirmationScreen'
 import MenuScreen from './Screens/MenuScreen/MenuScreen'
 import NotFoundScreen from './Screens/NotFoundScreen/NotFoundScreen'
 import OrderScreen from './Screens/OrderScreen/OrderScreen'
@@ -21,6 +22,7 @@ function App() {
         </Route>
 
         <Route path="/pedido" element={<OrderScreen />} />
+        <Route path="/pedido/confirmado" element={<ConfirmationScreen />} />
 
         {/* El asterisco atrapa cualquier otra dirección. */}
         <Route path="*" element={<NotFoundScreen />} />
