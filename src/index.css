@@ -1,0 +1,35 @@
+/* Estilos generales: valen para toda la página.
+   Los de cada componente van en su propio archivo CSS. */
+
+/* Colores de la marca. Se definen una sola vez acá y se usan con var(--nombre). */
+:root {
+  --fondo: #05060f;
+  --fondo-2: #0b0e24;
+  --texto: #e6f1ff;
+  --texto-suave: #a3b1d4;
+  --ki: #ffc531;
+  --rosa: #fa71ab;
+  --violeta: #8b5cf6; /* solo bordes y adornos: como texto tiene poco contraste */
+
+  /* Le avisa al navegador que la página es oscura (barras de scroll, campos). */
+  color-scheme: dark;
+}
+
+/* El ancho de cada caja incluye su relleno y su borde. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--fondo);
+  color: var(--texto);
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  /* Corta las palabras muy largas para que no generen scroll horizontal. */
+  overflow-wrap: anywhere;
+}
+
+img {
+  max-width: 100%;
+}
