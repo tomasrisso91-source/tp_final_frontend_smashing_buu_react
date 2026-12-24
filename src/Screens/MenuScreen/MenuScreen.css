@@ -22,3 +22,11 @@
 .menu-screen-vacio {
   text-align: center;
 }
+
+/* En pantallas muy grandes se ensancha: siguen siendo 4 tarjetas por renglón,
+   pero más anchas. */
+@media (min-width: 1600px) {
+  .menu-screen {
+    max-width: 1600px;
+  }
+}

@@ -64,3 +64,11 @@
     flex-grow: 0;
   }
 }
+
+/* Con el formulario al lado hay menos lugar: vuelven a ocupar todo el renglón,
+   así el subtotal queda siempre a la derecha. */
+@media (min-width: 1024px) {
+  .cart-item-acciones {
+    flex-grow: 1;
+  }
+}

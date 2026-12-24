@@ -36,11 +36,14 @@ function OrderScreen() {
       {items.length === 0 ? (
         <EmptyMessage texto="Todavía no agregaste productos." />
       ) : (
-        <>
+        <div className="order-screen-columnas">
           <ul className="order-screen-lista">{renglones}</ul>
-          <CartSummary cantidadTotal={cantidadTotal} total={total} />
-          <OrderForm onConfirmar={confirmarPedido} />
-        </>
+          {/* Agrupa el total y el formulario para que vayan juntos a la derecha. */}
+          <div className="order-screen-cierre">
+            <CartSummary cantidadTotal={cantidadTotal} total={total} />
+            <OrderForm onConfirmar={confirmarPedido} />
+          </div>
+        </div>
       )}
     </main>
   )

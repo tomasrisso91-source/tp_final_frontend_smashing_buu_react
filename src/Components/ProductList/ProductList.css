@@ -3,5 +3,11 @@
   /* Las tarjetas que no entran en el renglón pasan al siguiente. */
   flex-wrap: wrap;
   justify-content: center;
-  gap: 24px;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .product-list {
+    gap: 24px;
+  }
 }

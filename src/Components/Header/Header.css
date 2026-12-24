@@ -13,7 +13,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  max-width: 1280px;
+  max-width: 1248px;
   margin: 0 auto;
 }
 
@@ -64,5 +64,12 @@
 
   .header-nombre {
     font-size: 1.5rem;
+  }
+}
+
+/* El mismo ancho que el menú, para que los bordes queden alineados. */
+@media (min-width: 1600px) {
+  .header-contenido {
+    max-width: 1568px;
   }
 }

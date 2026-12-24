@@ -16,3 +16,27 @@
   padding: 0;
   list-style: none;
 }
+
+/* En el celular va todo en una columna. Con más lugar, los productos quedan
+   a la izquierda y el total con el formulario, a la derecha. */
+@media (min-width: 1024px) {
+  .order-screen {
+    max-width: 1280px;
+  }
+
+  .order-screen-columnas {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+  }
+
+  .order-screen-lista {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .order-screen-cierre {
+    flex: 0 0 380px;
+    min-width: 0;
+  }
+}

@@ -20,3 +20,13 @@
   font-size: 1.5rem;
   font-weight: bold;
 }
+
+/* Al lado de los productos ya no hace falta separarlo de lo de arriba. */
+@media (min-width: 1024px) {
+  .cart-summary {
+    margin-top: 0;
+    padding: 0 0 16px;
+    border-top: none;
+    border-bottom: 1px solid var(--violeta);
+  }
+}
