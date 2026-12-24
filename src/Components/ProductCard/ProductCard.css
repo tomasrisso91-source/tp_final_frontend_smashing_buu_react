@@ -59,9 +59,3 @@
   font-size: 1.25rem;
   font-weight: bold;
 }
-
-.product-card-agotado {
-  margin: 0;
-  color: var(--rosa);
-  font-weight: bold;
-}

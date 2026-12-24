@@ -1,0 +1,31 @@
+.quantity-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quantity-selector-boton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: transparent;
+  border: 1px solid var(--ki);
+  border-radius: 8px;
+  color: var(--ki);
+  font: inherit;
+  cursor: pointer;
+}
+
+.quantity-selector-boton:disabled {
+  border-color: var(--texto-suave);
+  color: var(--texto-suave);
+  cursor: not-allowed;
+}
+
+.quantity-selector-cantidad {
+  min-width: 32px;
+  text-align: center;
+  font-weight: bold;
+}

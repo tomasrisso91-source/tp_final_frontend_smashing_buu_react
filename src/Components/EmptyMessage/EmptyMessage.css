@@ -1,0 +1,6 @@
+.empty-message {
+  margin: 0;
+  padding: 32px 0;
+  color: var(--texto-suave);
+  text-align: center;
+}

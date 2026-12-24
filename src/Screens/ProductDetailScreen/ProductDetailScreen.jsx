@@ -1,7 +1,9 @@
-import { useContext, useEffect } from 'react'
+import { useContext } from 'react'
 import { Link } from 'react-router'
+import AddToCartButton from '../../Components/AddToCartButton/AddToCartButton'
 import ErrorMessage from '../../Components/ErrorMessage/ErrorMessage'
 import { ProductDetailContext } from '../../Context/ProductDetailContext'
+import useScrollToTop from '../../hooks/useScrollToTop'
 import { formatearPrecio } from '../../utils/formatearPrecio'
 import './ProductDetailScreen.css'
 
@@ -9,11 +11,7 @@ import './ProductDetailScreen.css'
 function ProductDetailScreen() {
   // Los hooks van siempre arriba, antes de cualquier return.
   const { producto } = useContext(ProductDetailContext)
-
-  // Al entrar sube al principio: si no, se conserva el scroll del menú.
-  useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [])
+  useScrollToTop()
 
   if (!producto) {
     return (
@@ -39,7 +37,7 @@ function ProductDetailScreen() {
           <h1 className="product-detail-nombre">{producto.nombre}</h1>
           <p className="product-detail-descripcion">{producto.descripcion}</p>
           <p className="product-detail-precio">{formatearPrecio(producto.precio)}</p>
-          {!producto.disponible && <p className="product-detail-agotado">Agotado</p>}
+          <AddToCartButton producto={producto} />
         </div>
       </article>
     </main>

@@ -3,6 +3,7 @@ import Header from './Components/Header/Header'
 import { ProductDetailContextProvider } from './Context/ProductDetailContext'
 import MenuScreen from './Screens/MenuScreen/MenuScreen'
 import NotFoundScreen from './Screens/NotFoundScreen/NotFoundScreen'
+import OrderScreen from './Screens/OrderScreen/OrderScreen'
 import ProductDetailScreen from './Screens/ProductDetailScreen/ProductDetailScreen'
 
 // Componente principal: el encabezado queda fijo y, según la dirección,
@@ -18,6 +19,8 @@ function App() {
         <Route element={<ProductDetailContextProvider />}>
           <Route path="/producto/:producto_id" element={<ProductDetailScreen />} />
         </Route>
+
+        <Route path="/pedido" element={<OrderScreen />} />
 
         {/* El asterisco atrapa cualquier otra dirección. */}
         <Route path="*" element={<NotFoundScreen />} />

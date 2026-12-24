@@ -3,12 +3,16 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 import './index.css'
 import App from './App.jsx'
+import { CartContextProvider } from './Context/CartContext'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     {/* Habilita las rutas en todo lo que está adentro. */}
     <BrowserRouter>
-      <App />
+      {/* Comparte el carrito con todas las páginas. */}
+      <CartContextProvider>
+        <App />
+      </CartContextProvider>
     </BrowserRouter>
   </StrictMode>,
 )

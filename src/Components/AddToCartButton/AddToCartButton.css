@@ -1,0 +1,21 @@
+.add-to-cart-button {
+  padding: 10px 24px;
+  background-color: var(--ki);
+  border: 1px solid var(--ki);
+  border-radius: 8px;
+  color: var(--fondo);
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.add-to-cart-button:hover {
+  background-color: var(--texto);
+}
+
+.add-to-cart-button:disabled {
+  background-color: transparent;
+  border-color: var(--texto-suave);
+  color: var(--texto-suave);
+  cursor: not-allowed;
+}

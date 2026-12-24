@@ -1,0 +1,18 @@
+.order-screen {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.order-screen-titulo {
+  margin: 16px 0 24px;
+}
+
+.order-screen-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

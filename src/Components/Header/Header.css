@@ -1,24 +1,62 @@
 .header {
-  display: flex;
-  justify-content: center;
-  padding: 12px 16px;
+  /* Queda pegado arriba al bajar, así siempre se ve el contador. */
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 8px 16px;
   background-color: var(--fondo-2);
   border-bottom: 1px solid var(--violeta);
+}
+
+.header-contenido {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 1280px;
+  margin: 0 auto;
 }
 
 .header-enlace {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   text-decoration: none;
 }
 
 .header-logo {
-  width: 56px;
-  height: 56px;
+  width: 40px;
+  height: 40px;
 }
 
 .header-nombre {
-  font-size: 1.5rem;
   font-weight: bold;
+}
+
+/* En el celular no se achica ni parte el texto en dos renglones. */
+.header-pedido {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.header-cantidad {
+  min-width: 28px;
+  padding: 2px 8px;
+  background-color: var(--ki);
+  border-radius: 14px;
+  color: var(--fondo);
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Con más lugar, el logo y el nombre se agrandan. */
+@media (min-width: 768px) {
+  .header-logo {
+    width: 56px;
+    height: 56px;
+  }
+
+  .header-nombre {
+    font-size: 1.5rem;
+  }
 }

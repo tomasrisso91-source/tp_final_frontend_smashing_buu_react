@@ -38,8 +38,9 @@ a {
   color: var(--ki);
 }
 
-/* Marca qué enlace está elegido al navegar con el teclado. */
-a:focus-visible {
+/* Marca qué enlace o botón está elegido al navegar con el teclado. */
+a:focus-visible,
+button:focus-visible {
   outline: 3px solid var(--rosa);
   outline-offset: 3px;
 }
