@@ -33,3 +33,13 @@ body {
 img {
   max-width: 100%;
 }
+
+a {
+  color: var(--ki);
+}
+
+/* Marca qué enlace está elegido al navegar con el teclado. */
+a:focus-visible {
+  outline: 3px solid var(--rosa);
+  outline-offset: 3px;
+}

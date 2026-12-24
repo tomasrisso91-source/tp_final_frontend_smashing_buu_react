@@ -18,4 +18,9 @@ export default defineConfig([
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
+  {
+    // Los archivos de contexto exportan el contexto y su Provider juntos.
+    files: ['src/Context/**'],
+    rules: { 'react-refresh/only-export-components': 'off' },
+  },
 ])

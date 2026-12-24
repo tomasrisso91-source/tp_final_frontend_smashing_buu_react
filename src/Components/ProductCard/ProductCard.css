@@ -9,7 +9,22 @@
   border-radius: 12px;
 }
 
+.product-card-enlace {
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.product-card-enlace:hover .product-card-nombre {
+  color: var(--ki);
+}
+
+/* El borde va hacia adentro porque la tarjeta recorta lo que sobresale. */
+.product-card-enlace:focus-visible {
+  outline-offset: -3px;
+}
+
 .product-card-foto {
+  display: block;
   width: 100%;
   /* Todas las fotos ocupan el mismo espacio, sean horizontales o verticales. */
   aspect-ratio: 4 / 3;
@@ -22,11 +37,12 @@
   flex-direction: column;
   flex-grow: 1;
   gap: 8px;
-  padding: 16px;
+  padding: 8px 16px 16px;
 }
 
 .product-card-nombre {
   margin: 0;
+  padding: 16px 16px 0;
   font-size: 1.25rem;
 }
 

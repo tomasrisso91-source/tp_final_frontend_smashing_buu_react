@@ -1,0 +1,13 @@
+.error-message {
+  padding: 48px 0;
+  text-align: center;
+}
+
+.error-message-titulo {
+  margin: 0 0 8px;
+}
+
+.error-message-texto {
+  margin: 0 0 24px;
+  color: var(--texto-suave);
+}

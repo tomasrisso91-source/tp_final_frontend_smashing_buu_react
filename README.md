@@ -6,6 +6,7 @@ Tienda de hamburguesas. Trabajo Final de Frontend, Diplomatura en Desarrollo Ful
 
 - React
 - Vite
+- react-router (rutas)
 
 ## Cómo ejecutarlo
 
