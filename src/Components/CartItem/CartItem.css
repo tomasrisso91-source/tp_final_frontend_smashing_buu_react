@@ -30,6 +30,8 @@
 }
 
 .cart-item-acciones {
+  /* En pantallas chicas ocupa todo el renglón de abajo. */
+  flex-grow: 1;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -53,4 +55,11 @@
   color: var(--ki);
   font-weight: bold;
   text-align: right;
+}
+
+/* Con más lugar entra al lado del nombre y ocupa solo lo necesario. */
+@media (min-width: 768px) {
+  .cart-item-acciones {
+    flex-grow: 0;
+  }
 }

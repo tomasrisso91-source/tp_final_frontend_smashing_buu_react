@@ -10,7 +10,7 @@ function Header() {
 
   return (
     <header className="header">
-      <div className="header-contenido">
+      <nav className="header-contenido">
         {/* El logo siempre lleva al principio del menú. */}
         <Link
           className="header-enlace"
@@ -26,7 +26,7 @@ function Header() {
           Pedido
           <span className="header-cantidad">{cantidadTotal}</span>
         </Link>
-      </div>
+      </nav>
     </header>
   )
 }
