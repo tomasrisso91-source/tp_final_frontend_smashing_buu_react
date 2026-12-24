@@ -1,4 +1,4 @@
-import { Link, useSearchParams } from 'react-router'
+import { useSearchParams } from 'react-router'
 import CategoryFilter from '../../Components/CategoryFilter/CategoryFilter'
 import EmptyMessage from '../../Components/EmptyMessage/EmptyMessage'
 import Hero from '../../Components/Hero/Hero'
@@ -46,10 +46,10 @@ function MenuScreen() {
         />
       </div>
       {productosFiltrados.length === 0 ? (
-        <div className="menu-screen-vacio">
-          <EmptyMessage texto="No encontramos productos con ese filtro." />
-          <Link to="/">Ver todo el menú</Link>
-        </div>
+        <EmptyMessage
+          texto="No encontramos productos con ese filtro."
+          textoEnlace="Ver todo el menú"
+        />
       ) : (
         <ProductList productos={productosFiltrados} />
       )}

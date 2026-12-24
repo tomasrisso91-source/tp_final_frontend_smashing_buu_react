@@ -31,7 +31,7 @@
 }
 
 .product-card-foto {
-  flex: 0 0 34%;
+  flex: 0 0 30%;
   min-width: 0;
   max-width: 160px;
   /* Todas las fotos ocupan el mismo espacio. */
@@ -112,10 +112,22 @@
   font-weight: bold;
 }
 
-/* El botón va por encima de la capa del enlace. */
-.product-card .add-to-cart-button {
+/* Va por encima de la capa del enlace. El ancho es el que necesitan − y +,
+   y "Agregar" usa el mismo. */
+.product-card .add-to-cart {
   position: relative;
+  width: 120px;
+}
+
+.product-card .add-to-cart-button {
+  width: 100%;
   padding: 10px 14px;
+}
+
+.product-card .quantity-selector {
+  justify-content: space-between;
+  width: 100%;
+  gap: 4px;
 }
 
 /* Con más lugar la tarjeta es vertical: foto arriba y dos por renglón.
@@ -153,6 +165,10 @@
   .product-card-compra {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  .product-card .add-to-cart {
+    width: 100%;
   }
 
   .product-card-precio {

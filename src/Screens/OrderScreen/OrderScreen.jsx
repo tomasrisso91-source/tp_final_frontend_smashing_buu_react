@@ -31,10 +31,14 @@ function OrderScreen() {
 
   return (
     <main className="order-screen">
-      <Link to="/">Volver al menú</Link>
+      {/* Si está vacío, el aviso de abajo ya trae su botón al menú. */}
+      {items.length > 0 && <Link to="/">Volver al menú</Link>}
       <h1 className="order-screen-titulo">Tu pedido</h1>
       {items.length === 0 ? (
-        <EmptyMessage texto="Todavía no agregaste productos." />
+        <EmptyMessage
+          texto="Todavía no agregaste productos."
+          textoEnlace="Ver el menú"
+        />
       ) : (
         <div className="order-screen-columnas">
           <ul className="order-screen-lista">{renglones}</ul>

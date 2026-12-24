@@ -1,4 +1,5 @@
 import { Route, Routes } from 'react-router'
+import CartBar from './Components/CartBar/CartBar'
 import Header from './Components/Header/Header'
 import { ProductDetailContextProvider } from './Context/ProductDetailContext'
 import ConfirmationScreen from './Screens/ConfirmationScreen/ConfirmationScreen'
@@ -7,8 +8,8 @@ import NotFoundScreen from './Screens/NotFoundScreen/NotFoundScreen'
 import OrderScreen from './Screens/OrderScreen/OrderScreen'
 import ProductDetailScreen from './Screens/ProductDetailScreen/ProductDetailScreen'
 
-// Componente principal: el encabezado queda fijo y, según la dirección,
-// Routes elige qué pantalla mostrar.
+// Componente principal: el encabezado y la barra del pedido están siempre;
+// en el medio, Routes elige qué pantalla mostrar según la dirección.
 function App() {
   return (
     <>
@@ -27,6 +28,7 @@ function App() {
         {/* El asterisco atrapa cualquier otra dirección. */}
         <Route path="*" element={<NotFoundScreen />} />
       </Routes>
+      <CartBar />
     </>
   )
 }

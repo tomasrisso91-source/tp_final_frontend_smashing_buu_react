@@ -47,6 +47,8 @@ html {
   /* Al ir hasta un campo o enlace, deja lugar arriba
      para que no lo tape el encabezado fijo. */
   scroll-padding-top: 120px;
+  /* Y abajo, por la barra del pedido en el celular. */
+  scroll-padding-bottom: 90px;
 }
 
 body {
@@ -57,6 +59,12 @@ body {
   line-height: 1.5;
   /* Corta las palabras muy largas para que no generen scroll horizontal. */
   overflow-wrap: anywhere;
+}
+
+/* Aunque haya poco contenido, la página llena la pantalla: así la barra
+   del pedido queda abajo. Los 126px son el encabezado más la barra. */
+main {
+  min-height: calc(100dvh - 126px);
 }
 
 h1,

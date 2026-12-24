@@ -1,3 +1,10 @@
+/* Mide el mismo alto con "Agregar" que con − y +: así nada se mueve al tocarlo. */
+.add-to-cart {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+}
+
 .add-to-cart-button {
   padding: 10px 24px;
   background-color: var(--ki);
