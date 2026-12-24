@@ -34,6 +34,9 @@
   --letra-titulos: 'Orbitron', system-ui, sans-serif;
   --letra-textos: 'Inter', system-ui, 'Segoe UI', sans-serif;
 
+  /* Ritmo de las animaciones: arranca rápido y frena suave. */
+  --curva: cubic-bezier(0.23, 1, 0.32, 1);
+
   /* Le avisa al navegador que la página es oscura (barras de scroll, campos). */
   color-scheme: dark;
 }
@@ -88,4 +91,23 @@ input:focus-visible {
   /* Claro y no rosa: así se distingue del aura de las tarjetas. */
   outline: 3px solid var(--texto);
   outline-offset: 3px;
+}
+
+button {
+  transition: background-color 160ms ease;
+}
+
+/* Lo que se mueve va acá adentro: si la persona pidió menos movimiento
+   en su dispositivo, el navegador no aplica nada de esto. */
+@media (prefers-reduced-motion: no-preference) {
+  button {
+    transition:
+      transform 160ms var(--curva),
+      background-color 160ms ease;
+  }
+
+  /* Al apretarlo se achica apenas: confirma que se tocó. */
+  button:active:not(:disabled) {
+    transform: scale(0.97);
+  }
 }

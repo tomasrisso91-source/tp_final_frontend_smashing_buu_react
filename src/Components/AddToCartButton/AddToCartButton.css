@@ -16,8 +16,11 @@
   cursor: pointer;
 }
 
-.add-to-cart-button:hover {
-  background-color: var(--texto);
+/* Solo con mouse: en el celular, el color quedaría pegado después de tocar. */
+@media (hover: hover) {
+  .add-to-cart-button:hover {
+    background-color: var(--texto);
+  }
 }
 
 .add-to-cart-button:disabled {
@@ -25,4 +28,19 @@
   border-color: var(--texto-suave);
   color: var(--texto-suave);
   cursor: not-allowed;
+}
+
+/* @starting-style dice cómo está al aparecer: transparente y un poco más chico.
+   Desde ahí, transition lo lleva a su aspecto normal. */
+@media (prefers-reduced-motion: no-preference) {
+  .add-to-cart .quantity-selector {
+    transition:
+      transform 160ms var(--curva),
+      opacity 160ms var(--curva);
+
+    @starting-style {
+      transform: scale(0.95);
+      opacity: 0;
+    }
+  }
 }

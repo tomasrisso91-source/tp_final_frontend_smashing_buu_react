@@ -47,6 +47,8 @@
   cursor: pointer;
 }
 
-.order-form-boton:hover {
-  background-color: var(--texto);
+@media (hover: hover) {
+  .order-form-boton:hover {
+    background-color: var(--texto);
+  }
 }

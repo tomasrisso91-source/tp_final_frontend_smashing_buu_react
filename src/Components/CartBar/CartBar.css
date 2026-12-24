@@ -28,3 +28,25 @@
     display: none;
   }
 }
+
+/* Cada vez que aparece, sube desde el borde de abajo. */
+@media (prefers-reduced-motion: no-preference) {
+  .cart-bar {
+    transition: transform 300ms var(--curva);
+
+    @starting-style {
+      transform: translateY(100%);
+    }
+  }
+}
+
+/* Se ve como botón, así que también se achica al apretarlo. */
+@media (prefers-reduced-motion: no-preference) {
+  .cart-bar-enlace {
+    transition: transform 160ms var(--curva);
+  }
+
+  .cart-bar-enlace:active {
+    transform: scale(0.97);
+  }
+}

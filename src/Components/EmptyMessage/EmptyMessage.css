@@ -19,3 +19,14 @@
   font-weight: bold;
   text-decoration: none;
 }
+
+/* Se ve como botón, así que también se achica al apretarlo. */
+@media (prefers-reduced-motion: no-preference) {
+  .empty-message-enlace {
+    transition: transform 160ms var(--curva);
+  }
+
+  .empty-message-enlace:active {
+    transform: scale(0.97);
+  }
+}

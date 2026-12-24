@@ -17,8 +17,12 @@
   padding: 16px;
   list-style: none;
   background-color: var(--fondo-2);
-  border: 1px solid var(--violeta);
+  border: 1px solid var(--ki);
   border-radius: 12px;
+  /* El aura de las tarjetas, para festejar el pedido. */
+  box-shadow:
+    0 0 10px rgb(255 197 49 / 45%),
+    0 0 32px rgb(255 197 49 / 25%);
 }
 
 .confirmation-item {
@@ -36,4 +40,29 @@
   color: var(--ki);
   font-size: 1.5rem;
   font-weight: bold;
+}
+
+/* Es el momento más importante y se ve una sola vez: puede durar más. */
+@media (prefers-reduced-motion: no-preference) {
+  .confirmation-titulo,
+  .confirmation-lista {
+    transition:
+      transform 500ms var(--curva),
+      opacity 500ms var(--curva);
+
+    @starting-style {
+      transform: scale(0.95);
+      opacity: 0;
+    }
+  }
+
+  /* Crece desde la izquierda, donde está alineado. */
+  .confirmation-titulo {
+    transform-origin: left;
+  }
+
+  /* El resumen entra un instante después del título. */
+  .confirmation-lista {
+    transition-delay: 80ms;
+  }
 }
