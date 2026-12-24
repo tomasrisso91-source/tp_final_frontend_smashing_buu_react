@@ -9,3 +9,15 @@
   margin: 0 0 24px;
   text-align: center;
 }
+
+.menu-screen-filtros {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.menu-screen-vacio {
+  text-align: center;
+}
