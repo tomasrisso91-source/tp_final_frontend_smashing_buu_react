@@ -2,15 +2,11 @@ import { Link } from 'react-router'
 import { formatearPrecio } from '../../utils/formatearPrecio'
 import AddToCartButton from '../AddToCartButton/AddToCartButton'
 import CategoryTag from '../CategoryTag/CategoryTag'
+import PattyInfo from '../PattyInfo/PattyInfo'
 import './ProductCard.css'
 
 // Muestra un solo producto. Lo recibe por props: el padre decide cuál es.
 function ProductCard({ producto }) {
-  const textoMedallones =
-    producto.medallones === 1
-      ? '1 medallón de 120 g'
-      : `${producto.medallones} medallones de 120 g`
-
   return (
     // La segunda clase cambia según la categoría. Con product-card-bebidas,
     // el CSS muestra las botellas enteras.
@@ -39,12 +35,7 @@ function ProductCard({ producto }) {
           <CategoryTag categoriaId={producto.categoriaId} />
         </div>
         {/* Papas y bebidas no tienen medallones: no se dibuja nada. */}
-        {producto.medallones && (
-          <p className="product-card-medallones">
-            {textoMedallones}
-            <span className="product-card-papas">Incluye papas</span>
-          </p>
-        )}
+        {producto.medallones && <PattyInfo medallones={producto.medallones} />}
         {/* ?? usa lo de la derecha cuando lo de la izquierda no existe. */}
         <p className="product-card-descripcion">
           {producto.ingredientes ?? producto.descripcion}

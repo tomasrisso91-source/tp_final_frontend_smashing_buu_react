@@ -1,0 +1,56 @@
+.option-card {
+  position: relative;
+  display: flex;
+  flex: 1 1 200px;
+  align-items: center;
+  gap: var(--espacio-3);
+  padding: var(--espacio-3);
+  border: 1px solid var(--texto-suave);
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* El círculo no se ve, pero sigue ahí: funciona con el teclado
+   y con el lector de pantalla. Con display: none se perdería. */
+.option-card-input {
+  position: absolute;
+  opacity: 0;
+}
+
+.option-card-icono {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background-color: var(--vidrio);
+  border-radius: 8px;
+  color: var(--ki);
+  font-size: 1.25rem;
+}
+
+/* :has mira lo que hay adentro: esta es la tarjeta con el radio elegido. */
+.option-card:has(:checked) {
+  background-color: rgb(255 197 49 / 10%);
+  border-color: var(--ki);
+  box-shadow: var(--brillo-ki);
+}
+
+.option-card:has(:checked) .option-card-icono {
+  background-color: var(--ki);
+  color: var(--fondo);
+}
+
+/* El marco del teclado rodea toda la tarjeta. */
+.option-card:has(:focus-visible) {
+  outline: 3px solid var(--texto);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .option-card:hover {
+    border-color: var(--ki);
+  }
+}

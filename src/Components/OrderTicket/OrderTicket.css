@@ -1,11 +1,12 @@
 .order-ticket {
   max-width: 560px;
-  margin: var(--espacio-5) 0;
+  /* auto a los costados lo centra, igual que al título y al botón. */
+  margin: var(--espacio-5) auto;
   padding: var(--espacio-5) var(--espacio-4);
   background-color: var(--fondo-2);
   border: 1px solid var(--ki);
-  border-radius: 12px;
-  /* El aura de las tarjetas, para festejar el pedido. */
+  border-radius: 20px;
+  /* Un resplandor dorado, para festejar el pedido. */
   box-shadow:
     0 0 10px rgb(255 197 49 / 45%),
     0 0 32px rgb(255 197 49 / 25%);
@@ -47,8 +48,14 @@
   margin: 0;
   padding-top: var(--espacio-4);
   border-top: 2px dashed var(--texto-suave);
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   font-weight: bold;
+}
+
+.order-ticket-total .order-ticket-subtotal {
+  color: var(--rosa);
+  font-family: var(--letra-titulos);
+  font-size: 1.5rem;
 }
 
 /* Es el momento más importante y se ve una sola vez: puede durar más.

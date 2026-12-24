@@ -6,7 +6,7 @@
   gap: var(--espacio-2) var(--espacio-5);
   margin-top: var(--espacio-5);
   padding-top: var(--espacio-4);
-  border-top: 1px solid var(--violeta);
+  border-top: 1px solid var(--borde);
 }
 
 .cart-summary-cantidad {
@@ -16,8 +16,14 @@
 
 .cart-summary-total {
   margin: 0;
+  font-size: 1.125rem;
+}
+
+.cart-summary-precio {
+  color: var(--rosa);
+  font-family: var(--letra-titulos);
   font-size: 1.5rem;
-  font-weight: bold;
+  font-weight: 700;
 }
 
 /* Al lado de los productos ya no hace falta separarlo de lo de arriba. */
@@ -26,6 +32,6 @@
     margin-top: 0;
     padding: 0 0 var(--espacio-4);
     border-top: none;
-    border-bottom: 1px solid var(--violeta);
+    border-bottom: 1px solid var(--borde);
   }
 }

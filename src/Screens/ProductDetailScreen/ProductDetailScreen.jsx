@@ -1,7 +1,9 @@
 import { useContext } from 'react'
 import AddToCartButton from '../../Components/AddToCartButton/AddToCartButton'
 import BackLink from '../../Components/BackLink/BackLink'
+import CategoryTag from '../../Components/CategoryTag/CategoryTag'
 import ErrorMessage from '../../Components/ErrorMessage/ErrorMessage'
+import PattyInfo from '../../Components/PattyInfo/PattyInfo'
 import { ProductDetailContext } from '../../Context/ProductDetailContext'
 import useScrollToTop from '../../hooks/useScrollToTop'
 import { formatearPrecio } from '../../utils/formatearPrecio'
@@ -34,7 +36,10 @@ function ProductDetailScreen() {
           alt={producto.nombre}
         />
         <div className="product-detail-datos">
+          <CategoryTag categoriaId={producto.categoriaId} />
           <h1 className="product-detail-nombre">{producto.nombre}</h1>
+          {/* Papas y bebidas no tienen medallones: no se dibuja nada. */}
+          {producto.medallones && <PattyInfo medallones={producto.medallones} />}
           <p className="product-detail-descripcion">{producto.descripcion}</p>
           <p className="product-detail-precio">{formatearPrecio(producto.precio)}</p>
           <AddToCartButton producto={producto} />

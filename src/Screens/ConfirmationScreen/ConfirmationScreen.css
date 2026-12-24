@@ -1,11 +1,25 @@
+.confirmation {
+  text-align: center;
+}
+
+/* Adentro del ticket el texto vuelve a la izquierda. */
+.confirmation .order-ticket {
+  text-align: left;
+}
+
+.confirmation-logo {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  box-shadow: var(--brillo-rosa);
+}
+
 .confirmation-titulo {
-  margin: 0 0 var(--espacio-3);
+  margin: var(--espacio-3) 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .confirmation-titulo {
-    /* Crece desde la izquierda, donde está alineado. */
-    transform-origin: left;
     transition:
       transform 500ms var(--curva),
       opacity 500ms var(--curva);

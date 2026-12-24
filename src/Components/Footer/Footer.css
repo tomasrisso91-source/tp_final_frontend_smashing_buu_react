@@ -1,22 +1,72 @@
 .footer {
-  padding: var(--espacio-4);
+  margin-top: var(--espacio-5);
+  padding: var(--espacio-5) var(--espacio-4) var(--espacio-3);
   border-top: 1px solid var(--borde);
   color: var(--texto-suave);
+  font-family: var(--letra-marca);
+  font-size: 1.0625rem;
 }
 
-/* El mismo ancho que el encabezado, para que los bordes queden alineados. */
+/* En el celular los tres grupos van uno abajo del otro. */
 .footer-contenido {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--espacio-1) var(--espacio-5);
+  display: grid;
+  gap: var(--espacio-5);
+  /* El mismo ancho que el encabezado, para que los bordes queden alineados. */
   max-width: var(--ancho-contenido);
   margin: 0 auto;
 }
 
+.footer-marca {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+}
+
+.footer-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+.footer-nombre {
+  margin: 0;
+  color: var(--texto);
+  font-family: var(--letra-titulos);
+  font-weight: 800;
+}
+
 .footer-texto {
   margin: 0;
+}
+
+.footer-titulo {
+  margin: 0 0 var(--espacio-2);
+  color: var(--ki);
+  font-family: var(--letra-marca);
+  font-size: 0.9375rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.footer-lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-dato {
+  display: flex;
+  gap: var(--espacio-2);
+}
+
+.footer-icono {
+  flex-shrink: 0;
+  /* Lo alinea con el primer renglón del texto. */
+  margin-top: 4px;
+  color: var(--ki);
 }
 
 .footer-enlace {
@@ -24,4 +74,39 @@
   align-items: center;
   gap: var(--espacio-2);
   min-height: 44px;
+  color: var(--texto-suave);
+}
+
+.footer-enlace .footer-icono {
+  margin-top: 0;
+}
+
+@media (hover: hover) {
+  .footer-enlace:hover {
+    color: var(--ki);
+  }
+}
+
+.footer-cierre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--espacio-5);
+  max-width: var(--ancho-contenido);
+  margin: var(--espacio-5) auto 0;
+  padding-top: var(--espacio-2);
+  border-top: 1px solid var(--borde);
+}
+
+/* Con más lugar, tres columnas. */
+@media (min-width: 768px) {
+  .footer-contenido {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--espacio-6);
+  }
+
+  .footer-marca {
+    align-self: center;
+  }
 }

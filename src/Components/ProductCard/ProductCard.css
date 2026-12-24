@@ -110,24 +110,6 @@
   outline-offset: 3px;
 }
 
-.product-card-medallones {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--espacio-1) var(--espacio-3);
-  margin: 0;
-  font-size: 0.9375rem;
-  font-weight: 600;
-}
-
-.product-card-papas {
-  padding: 1px var(--espacio-2);
-  border: 1px solid rgb(255 197 49 / 50%);
-  border-radius: 20px;
-  color: var(--ki);
-  font-size: 0.8125rem;
-}
-
 .product-card-descripcion {
   margin: 0;
   color: var(--texto-suave);
@@ -227,6 +209,17 @@
 
   .product-card:hover {
     transform: translateY(-4px);
+  }
+
+  /* Al subir, la tarjeta deja libre una franja abajo. Esta capa invisible
+     la cubre: sin ella, con el mouse justo ahí, subiría y bajaría sin parar. */
+  .product-card:hover::before {
+    content: '';
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    height: 6px;
   }
 
   .product-card:hover .product-card-foto {

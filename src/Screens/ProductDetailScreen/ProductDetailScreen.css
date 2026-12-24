@@ -1,34 +1,50 @@
-/* En el celular, la foto va arriba y los datos abajo. */
+/* Caja de vidrio, como las tarjetas. En el celular, la foto va arriba. */
 .product-detail-contenido {
   display: flex;
   flex-direction: column;
   gap: var(--espacio-5);
-  max-width: 1200px;
   margin-top: var(--espacio-3);
+  padding: var(--espacio-3);
+  background-color: var(--vidrio);
+  border: 1px solid var(--borde);
+  border-radius: 20px;
 }
 
 .product-detail-foto {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: contain;
-  background-color: var(--fondo-2);
-  border: 1px solid var(--violeta);
-  border-radius: 12px;
+  /* Un resplandor dorado abajo: se nota en las bebidas, sin fondo propio. */
+  background: radial-gradient(ellipse at 50% 120%, rgb(255 197 49 / 25%), transparent 60%)
+    var(--fondo-2);
+  border: 1px solid rgb(255 197 49 / 35%);
+  border-radius: 14px;
+}
+
+.product-detail-datos {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espacio-3);
+  padding: 0 var(--espacio-1) var(--espacio-2);
 }
 
 .product-detail-nombre {
-  margin: 0 0 var(--espacio-3);
+  margin: 0;
+  font-size: 1.75rem;
 }
 
 .product-detail-descripcion {
-  margin: 0 0 var(--espacio-4);
+  margin: 0;
   color: var(--texto-suave);
 }
 
 .product-detail-precio {
-  margin: 0 0 var(--espacio-4);
+  margin: 0;
+  color: var(--ki);
+  font-family: var(--letra-titulos);
   font-size: 1.75rem;
-  font-weight: bold;
+  font-weight: 700;
 }
 
 /* Con más lugar, foto y datos se ponen lado a lado, mitad y mitad. */
@@ -36,11 +52,21 @@
   .product-detail-contenido {
     flex-direction: row;
     align-items: center;
+    gap: var(--espacio-6);
+    padding: var(--espacio-5);
   }
 
   .product-detail-foto,
   .product-detail-datos {
     flex: 1;
     min-width: 0;
+  }
+
+  .product-detail-nombre {
+    font-size: 2.25rem;
+  }
+
+  .product-detail-datos .add-to-cart {
+    max-width: 320px;
   }
 }

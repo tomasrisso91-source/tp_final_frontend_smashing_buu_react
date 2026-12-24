@@ -23,7 +23,9 @@ function ConfirmationScreen() {
   }
 
   return (
-    <main>
+    <main className="confirmation">
+      {/* El alt va vacío porque es un adorno: el nombre está en el encabezado. */}
+      <img className="confirmation-logo" src="/img/logo.webp" alt="" />
       <h1 className="confirmation-titulo">¡Pedido confirmado!</h1>
       <p>Gracias, {pedido.nombre}.</p>
       <OrderTicket pedido={pedido} />

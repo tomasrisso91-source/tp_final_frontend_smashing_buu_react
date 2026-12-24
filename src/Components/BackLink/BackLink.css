@@ -4,6 +4,8 @@
   gap: var(--espacio-2);
   /* Alto cómodo para tocarlo con el dedo. */
   min-height: 44px;
+  font-family: var(--letra-marca);
+  font-size: 1.125rem;
   font-weight: 600;
   text-decoration: none;
 }

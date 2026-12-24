@@ -52,7 +52,7 @@ function AddToCartButton({ producto }) {
           autoFocus={seUso}
           etiqueta={
             producto.disponible
-              ? `Agregar ${producto.nombre}`
+              ? `Agregar al pedido: ${producto.nombre}`
               : `Agotado: ${producto.nombre}`
           }
         >

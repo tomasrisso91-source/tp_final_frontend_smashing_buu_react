@@ -33,7 +33,6 @@
   --texto-suave: #a3b1d4;
   --ki: #ffc531;
   --rosa: #fa71ab;
-  --violeta: #8b5cf6; /* solo bordes y adornos: como texto tiene poco contraste */
 
   --borde: rgb(255 197 49 / 25%); /* dorado suave, solo de adorno */
   --vidrio: rgb(255 255 255 / 5%); /* fondo de cajas: aclara apenas lo de atrás */
@@ -153,7 +152,7 @@ a {
 a:focus-visible,
 button:focus-visible,
 input:focus-visible {
-  /* Claro y no rosa: así se distingue del aura de las tarjetas. */
+  /* Claro: se distingue de los bordes dorados y rosas. */
   outline: 3px solid var(--texto);
   outline-offset: 3px;
 }

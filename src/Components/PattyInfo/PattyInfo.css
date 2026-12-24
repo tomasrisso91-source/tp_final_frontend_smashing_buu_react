@@ -1,0 +1,18 @@
+.patty-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  /* column-gap separa lo que está al lado; row-gap, lo que baja de renglón. */
+  gap: var(--espacio-1) var(--espacio-3);
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.patty-info-papas {
+  padding: 1px var(--espacio-2);
+  border: 1px solid rgb(255 197 49 / 50%);
+  border-radius: 20px;
+  color: var(--ki);
+  font-size: 0.8125rem;
+}

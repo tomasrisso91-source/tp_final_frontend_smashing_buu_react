@@ -6,7 +6,9 @@ function CartSummary({ cantidadTotal, total }) {
   return (
     <section className="cart-summary" aria-label="Resumen del pedido">
       <p className="cart-summary-cantidad">Productos: {cantidadTotal}</p>
-      <p className="cart-summary-total">Total: {formatearPrecio(total)}</p>
+      <p className="cart-summary-total">
+        Total: <span className="cart-summary-precio">{formatearPrecio(total)}</span>
+      </p>
     </section>
   )
 }

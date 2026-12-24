@@ -1,6 +1,8 @@
+import { FaRocket, FaStore } from 'react-icons/fa'
 import useOrderForm from '../../hooks/useOrderForm'
 import Boton from '../Boton/Boton'
 import FormField from '../FormField/FormField'
+import OptionCard from '../OptionCard/OptionCard'
 import './OrderForm.css'
 
 // Formulario del pedido. Cuando los datos son válidos, avisa con onConfirmar.
@@ -21,27 +23,25 @@ function OrderForm({ onConfirmar }) {
       />
 
       <fieldset className="order-form-entrega">
-        <legend>¿Cómo lo recibís?</legend>
-        <label className="order-form-opcion">
-          <input
-            type="radio"
-            name="entrega"
-            value="retiro"
-            checked={valores.entrega === 'retiro'}
-            onChange={handleChange}
-          />
+        <legend className="order-form-pregunta">¿Cómo lo recibís?</legend>
+        <OptionCard
+          nombre="entrega"
+          valor="retiro"
+          elegida={valores.entrega === 'retiro'}
+          icono={<FaStore />}
+          onChange={handleChange}
+        >
           Retiro en el local
-        </label>
-        <label className="order-form-opcion">
-          <input
-            type="radio"
-            name="entrega"
-            value="envio"
-            checked={valores.entrega === 'envio'}
-            onChange={handleChange}
-          />
+        </OptionCard>
+        <OptionCard
+          nombre="entrega"
+          valor="envio"
+          elegida={valores.entrega === 'envio'}
+          icono={<FaRocket />}
+          onChange={handleChange}
+        >
           Envío a domicilio
-        </label>
+        </OptionCard>
       </fieldset>
 
       {valores.entrega === 'envio' && (
