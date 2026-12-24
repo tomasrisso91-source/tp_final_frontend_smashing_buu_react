@@ -2,11 +2,11 @@
   /* En pantallas muy anchas el contenido no se estira: queda centrado. */
   max-width: 1280px;
   margin: 0 auto;
-  padding: 24px 16px;
+  padding: var(--espacio-5) var(--espacio-4);
 }
 
 .menu-screen-titulo {
-  margin: 0 0 16px;
+  margin: 0 0 var(--espacio-4);
   font-size: 1.75rem;
   text-align: center;
 }
@@ -15,8 +15,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 32px;
+  gap: var(--espacio-4);
+  margin-bottom: var(--espacio-6);
 }
 
 /* En pantallas muy grandes se ensancha: siguen siendo 4 tarjetas por renglón,

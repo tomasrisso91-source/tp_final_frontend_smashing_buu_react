@@ -1,17 +1,17 @@
 .order-screen {
   max-width: 800px;
   margin: 0 auto;
-  padding: 24px 16px;
+  padding: var(--espacio-5) var(--espacio-4);
 }
 
 .order-screen-titulo {
-  margin: 16px 0 24px;
+  margin: var(--espacio-4) 0 var(--espacio-5);
 }
 
 .order-screen-lista {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--espacio-4);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -27,7 +27,7 @@
   .order-screen-columnas {
     display: flex;
     align-items: flex-start;
-    gap: 40px;
+    gap: var(--espacio-6);
   }
 
   .order-screen-lista {

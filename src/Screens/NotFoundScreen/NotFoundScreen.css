@@ -1,5 +1,5 @@
 .not-found {
   max-width: 1000px;
   margin: 0 auto;
-  padding: 24px 16px;
+  padding: var(--espacio-5) var(--espacio-4);
 }

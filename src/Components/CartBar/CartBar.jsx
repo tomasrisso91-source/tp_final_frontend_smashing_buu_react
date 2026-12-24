@@ -1,7 +1,8 @@
 import { useContext } from 'react'
-import { Link, useLocation } from 'react-router'
+import { useLocation } from 'react-router'
 import { CartContext } from '../../Context/CartContext'
 import { formatearPrecio } from '../../utils/formatearPrecio'
+import Boton from '../Boton/Boton'
 import './CartBar.css'
 
 // Barra para ir al pedido desde el celular. Muestra la cantidad y el total.
@@ -17,10 +18,10 @@ function CartBar() {
 
   return (
     <aside className="cart-bar" aria-label="Tu pedido">
-      <Link className="cart-bar-enlace" to="/pedido">
+      <Boton to="/pedido">
         <span>Ver pedido ({cantidadTotal})</span>
         <span>{formatearPrecio(total)}</span>
-      </Link>
+      </Boton>
     </aside>
   )
 }

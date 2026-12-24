@@ -1,4 +1,5 @@
 import useOrderForm from '../../hooks/useOrderForm'
+import Boton from '../Boton/Boton'
 import FormField from '../FormField/FormField'
 import './OrderForm.css'
 
@@ -61,9 +62,7 @@ function OrderForm({ onConfirmar }) {
         onChange={handleChange}
       />
 
-      <button className="order-form-boton" type="submit">
-        Confirmar pedido
-      </button>
+      <Boton type="submit">Confirmar pedido</Boton>
     </form>
   )
 }

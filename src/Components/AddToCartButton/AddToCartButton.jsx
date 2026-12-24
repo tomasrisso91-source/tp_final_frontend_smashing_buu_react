@@ -1,5 +1,6 @@
 import { useContext, useState } from 'react'
 import { CartContext } from '../../Context/CartContext'
+import Boton from '../Boton/Boton'
 import QuantitySelector from '../QuantitySelector/QuantitySelector'
 import './AddToCartButton.css'
 
@@ -44,20 +45,18 @@ function AddToCartButton({ producto }) {
           onSumar={agregar}
         />
       ) : (
-        <button
-          className="add-to-cart-button"
-          type="button"
+        <Boton
           disabled={!producto.disponible}
           onClick={agregar}
           autoFocus={seUso}
-          aria-label={
+          etiqueta={
             producto.disponible
               ? `Agregar ${producto.nombre}`
               : `Agotado: ${producto.nombre}`
           }
         >
           {producto.disponible ? 'Agregar' : 'Agotado'}
-        </button>
+        </Boton>
       )}
     </div>
   )

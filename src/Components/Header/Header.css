@@ -3,7 +3,7 @@
   position: sticky;
   top: 0;
   z-index: 1;
-  padding: 8px 16px;
+  padding: var(--espacio-2) var(--espacio-4);
   background-color: var(--fondo-2);
   border-bottom: 1px solid var(--borde);
 }
@@ -12,7 +12,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--espacio-3);
   max-width: 1248px;
   margin: 0 auto;
 }
@@ -20,7 +20,7 @@
 .header-enlace {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--espacio-2);
   text-decoration: none;
 }
 
@@ -47,7 +47,8 @@
 
 .header-cantidad {
   min-width: 28px;
-  padding: 2px 8px;
+  padding: 0 var(--espacio-2);
+  line-height: 28px;
   background-color: var(--ki);
   border-radius: 14px;
   color: var(--fondo);

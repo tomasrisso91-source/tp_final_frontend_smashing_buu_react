@@ -34,6 +34,14 @@
   --letra-titulos: 'Orbitron', system-ui, sans-serif;
   --letra-textos: 'Inter', system-ui, 'Segoe UI', sans-serif;
 
+  /* Espacios: todos los márgenes y rellenos salen de estas seis medidas. */
+  --espacio-1: 4px;
+  --espacio-2: 8px;
+  --espacio-3: 12px;
+  --espacio-4: 16px;
+  --espacio-5: 24px;
+  --espacio-6: 32px;
+
   /* Ritmo de las animaciones: arranca rápido y frena suave. */
   --curva: cubic-bezier(0.23, 1, 0.32, 1);
 
@@ -65,9 +73,9 @@ body {
 }
 
 /* Aunque haya poco contenido, la página llena la pantalla: así la barra
-   del pedido queda abajo. Los 126px son el encabezado más la barra. */
+   del pedido queda abajo. Los 122px son el encabezado más la barra. */
 main {
-  min-height: calc(100dvh - 126px);
+  min-height: calc(100dvh - 122px);
 }
 
 h1,

@@ -1,32 +1,10 @@
 .empty-message {
-  padding: 32px 0;
+  padding: var(--espacio-6) 0;
   text-align: center;
 }
 
 .empty-message-texto {
-  margin: 0 0 24px;
+  margin: 0 0 var(--espacio-5);
   color: var(--texto-suave);
   font-size: 1.125rem;
-}
-
-/* Es un enlace porque lleva a otra página, pero se ve como botón. */
-.empty-message-enlace {
-  display: inline-block;
-  padding: 12px 24px;
-  background-color: var(--ki);
-  border-radius: 8px;
-  color: var(--fondo);
-  font-weight: bold;
-  text-decoration: none;
-}
-
-/* Se ve como botón, así que también se achica al apretarlo. */
-@media (prefers-reduced-motion: no-preference) {
-  .empty-message-enlace {
-    transition: transform 160ms var(--curva);
-  }
-
-  .empty-message-enlace:active {
-    transform: scale(0.97);
-  }
 }

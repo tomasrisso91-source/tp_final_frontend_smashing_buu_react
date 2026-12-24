@@ -1,20 +1,20 @@
 .confirmation {
   max-width: 800px;
   margin: 0 auto;
-  padding: 24px 16px;
+  padding: var(--espacio-5) var(--espacio-4);
 }
 
 .confirmation-titulo {
-  margin: 0 0 16px;
+  margin: 0 0 var(--espacio-4);
   color: var(--ki);
 }
 
 .confirmation-lista {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--espacio-2);
   margin: 0;
-  padding: 16px;
+  padding: var(--espacio-4);
   list-style: none;
   background-color: var(--fondo-2);
   border: 1px solid var(--ki);
@@ -28,7 +28,7 @@
 .confirmation-item {
   display: flex;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--espacio-4);
 }
 
 .confirmation-subtotal {

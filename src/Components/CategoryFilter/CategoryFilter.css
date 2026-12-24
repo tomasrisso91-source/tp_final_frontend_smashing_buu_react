@@ -2,11 +2,12 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
+  gap: var(--espacio-2);
 }
 
 .category-filter-boton {
-  padding: 10px 16px;
+  min-height: 44px;
+  padding: var(--espacio-2) var(--espacio-4);
   background-color: transparent;
   border: 1px solid var(--ki);
   border-radius: 24px;

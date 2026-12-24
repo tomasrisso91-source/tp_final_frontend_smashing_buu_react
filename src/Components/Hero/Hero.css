@@ -4,8 +4,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 32px;
+  gap: var(--espacio-4);
+  margin-bottom: var(--espacio-6);
 }
 
 .hero-textos {
@@ -14,7 +14,7 @@
 }
 
 .hero-titulo {
-  margin: 0 0 12px;
+  margin: 0 0 var(--espacio-3);
   color: var(--ki);
   /* El tamaño crece con la pantalla, entre un mínimo y un máximo. */
   font-size: clamp(1.25rem, 0.6rem + 3.2vw, 3rem);
@@ -41,8 +41,8 @@
 @media (min-width: 768px) {
   .hero {
     justify-content: center;
-    gap: 48px;
-    margin-bottom: 16px;
+    gap: var(--espacio-6);
+    margin-bottom: var(--espacio-4);
   }
 
   /* Un ancho de base evita que el texto se estire y se aleje de la foto. */

@@ -2,32 +2,7 @@
 .add-to-cart {
   display: flex;
   align-items: center;
-  min-height: 46px;
-}
-
-.add-to-cart-button {
-  padding: 10px 24px;
-  background-color: var(--ki);
-  border: 1px solid var(--ki);
-  border-radius: 8px;
-  color: var(--fondo);
-  font: inherit;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-/* Solo con mouse: en el celular, el color quedaría pegado después de tocar. */
-@media (hover: hover) {
-  .add-to-cart-button:hover {
-    background-color: var(--texto);
-  }
-}
-
-.add-to-cart-button:disabled {
-  background-color: transparent;
-  border-color: var(--texto-suave);
-  color: var(--texto-suave);
-  cursor: not-allowed;
+  min-height: 44px;
 }
 
 /* @starting-style dice cómo está al aparecer: transparente y un poco más chico.

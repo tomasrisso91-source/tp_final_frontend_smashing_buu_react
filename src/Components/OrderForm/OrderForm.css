@@ -1,8 +1,8 @@
 .order-form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  margin-top: 32px;
+  gap: var(--espacio-4);
+  margin-top: var(--espacio-6);
 }
 
 .order-form-titulo {
@@ -12,11 +12,11 @@
 .order-form-entrega {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 24px;
+  gap: var(--espacio-2) var(--espacio-5);
   /* El navegador le pone un ancho mínimo: sin esto podría desbordar. */
   min-width: 0;
   margin: 0;
-  padding: 12px;
+  padding: var(--espacio-3);
   border: 1px solid var(--texto-suave);
   border-radius: 8px;
 }
@@ -24,8 +24,8 @@
 .order-form-opcion {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 0;
+  gap: var(--espacio-2);
+  padding: var(--espacio-2) 0;
   cursor: pointer;
 }
 
@@ -34,21 +34,4 @@
   height: 20px;
   margin: 0;
   accent-color: var(--ki);
-}
-
-.order-form-boton {
-  padding: 12px 24px;
-  background-color: var(--ki);
-  border: 1px solid var(--ki);
-  border-radius: 8px;
-  color: var(--fondo);
-  font: inherit;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-@media (hover: hover) {
-  .order-form-boton:hover {
-    background-color: var(--texto);
-  }
 }

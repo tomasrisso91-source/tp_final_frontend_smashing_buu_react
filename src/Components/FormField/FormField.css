@@ -1,12 +1,12 @@
 .form-field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--espacio-1);
 }
 
 .form-field-input {
   width: 100%;
-  padding: 12px;
+  padding: var(--espacio-3);
   background-color: var(--fondo-2);
   border: 1px solid var(--texto-suave);
   border-radius: 8px;

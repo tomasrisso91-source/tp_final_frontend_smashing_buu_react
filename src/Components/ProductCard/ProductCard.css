@@ -3,11 +3,11 @@
   /* Es la referencia para la capa del enlace, que se estira hasta sus bordes. */
   position: relative;
   display: flex;
-  gap: 12px;
+  gap: var(--espacio-3);
   /* Ocupa el renglón entero. */
   flex: 0 1 100%;
   min-width: 0;
-  padding: 12px;
+  padding: var(--espacio-3);
   background-color: var(--fondo-2);
   border: 1px solid var(--borde);
   border-radius: 12px;
@@ -26,17 +26,24 @@
 .product-card-fase-3 {
   border-color: var(--rosa);
   box-shadow:
-    0 0 10px rgb(250 113 171 / 55%),
-    0 0 32px rgb(250 113 171 / 35%);
+    0 0 8px rgb(250 113 171 / 40%),
+    0 0 24px rgb(250 113 171 / 22%);
+}
+
+/* Contiene la foto y, si corresponde, el aviso de agotado. */
+.product-card-marco {
+  position: relative;
+  flex: 0 0 30%;
+  align-self: flex-start;
+  min-width: 0;
+  max-width: 160px;
 }
 
 .product-card-foto {
-  flex: 0 0 30%;
-  min-width: 0;
-  max-width: 160px;
+  display: block;
+  width: 100%;
   /* Todas las fotos ocupan el mismo espacio. */
   aspect-ratio: 1 / 1;
-  align-self: center;
   /* cover llena el cuadrado: recorta apenas los costados de la foto. */
   object-fit: cover;
   border-radius: 8px;
@@ -47,12 +54,33 @@
   object-fit: contain;
 }
 
+.product-card-foto-agotada {
+  opacity: 0.35;
+}
+
+.product-card-aviso {
+  /* Lo ubica en el centro de la foto. */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: var(--espacio-1) var(--espacio-2);
+  background-color: var(--texto);
+  border-radius: 8px;
+  color: var(--fondo);
+  font-size: 0.8125rem;
+  font-weight: bold;
+  /* Evita que la palabra se parta en fotos chicas. */
+  white-space: nowrap;
+}
+
 .product-card-datos {
   display: flex;
   flex-direction: column;
   flex: 1;
   min-width: 0;
-  gap: 6px;
+  gap: var(--espacio-2);
 }
 
 .product-card-nombre {
@@ -91,7 +119,19 @@
   outline-offset: 3px;
 }
 
+.product-card-medallones {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
 .product-card-descripcion {
+  /* Muestra dos renglones y corta con puntos suspensivos.
+     El texto completo está en la página del producto. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
   margin: 0;
   color: var(--texto-suave);
   font-size: 0.9375rem;
@@ -102,7 +142,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--espacio-2);
   /* El margen automático lo empuja hacia abajo: precio y botón
      quedan alineados aunque las descripciones tengan distinto largo. */
   margin-top: auto;
@@ -115,22 +155,14 @@
   font-weight: bold;
 }
 
-/* Va por encima de la capa del enlace. El ancho es el que necesitan − y +,
-   y "Agregar" usa el mismo. */
+/* Va por encima de la capa del enlace. */
 .product-card .add-to-cart {
   position: relative;
+}
+
+/* Mide lo mismo que el control − 1 +: así nada se mueve al tocarlo. */
+.product-card .boton {
   width: 120px;
-}
-
-.product-card .add-to-cart-button {
-  width: 100%;
-  padding: 10px 14px;
-}
-
-.product-card .quantity-selector {
-  justify-content: space-between;
-  width: 100%;
-  gap: 4px;
 }
 
 /* Con más lugar la tarjeta es vertical: foto arriba y dos por renglón.
@@ -139,22 +171,32 @@
   .product-card {
     flex-basis: calc(50% - 12px);
     flex-direction: column;
-    gap: 16px;
-    padding: 0 0 16px;
+    gap: var(--espacio-4);
+    padding: 0 0 var(--espacio-4);
   }
 
-  .product-card-foto {
+  .product-card-marco {
     flex: none;
     width: 100%;
     max-width: none;
+  }
+
+  .product-card-foto {
     aspect-ratio: 4 / 3;
     object-fit: contain;
     border-radius: 11px 11px 0 0;
+    /* Esfuma el borde de abajo para que se funda con la tarjeta. */
+    mask-image: linear-gradient(black 78%, transparent);
+  }
+
+  /* Las botellas ya tienen fondo transparente. */
+  .product-card-bebidas .product-card-foto {
+    mask-image: none;
   }
 
   .product-card-datos {
-    gap: 8px;
-    padding: 0 16px;
+    gap: var(--espacio-2);
+    padding: 0 var(--espacio-4);
   }
 
   .product-card-nombre {
@@ -163,15 +205,6 @@
 
   .product-card-descripcion {
     font-size: 1rem;
-  }
-
-  .product-card-compra {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .product-card .add-to-cart {
-    width: 100%;
   }
 
   .product-card-precio {

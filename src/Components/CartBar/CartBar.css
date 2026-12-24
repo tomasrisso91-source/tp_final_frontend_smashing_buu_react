@@ -4,22 +4,17 @@
   position: sticky;
   bottom: 0;
   z-index: 1;
-  padding: 8px 16px;
+  padding: var(--espacio-2) var(--espacio-4);
   background-color: var(--fondo-2);
   border-top: 1px solid var(--borde);
 }
 
-.cart-bar-enlace {
-  display: flex;
+/* El botón ocupa todo el ancho: cantidad a la izquierda, total a la derecha. */
+.cart-bar .boton {
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 0 16px;
-  padding: 12px 16px;
-  background-color: var(--ki);
-  border-radius: 8px;
-  color: var(--fondo);
-  font-weight: bold;
-  text-decoration: none;
+  gap: 0 var(--espacio-4);
+  width: 100%;
 }
 
 /* Con más lugar no hace falta: el pedido ya se ve en el encabezado. */
@@ -37,16 +32,5 @@
     @starting-style {
       transform: translateY(100%);
     }
-  }
-}
-
-/* Se ve como botón, así que también se achica al apretarlo. */
-@media (prefers-reduced-motion: no-preference) {
-  .cart-bar-enlace {
-    transition: transform 160ms var(--curva);
-  }
-
-  .cart-bar-enlace:active {
-    transform: scale(0.97);
   }
 }

@@ -3,9 +3,9 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 24px;
-  margin-top: 24px;
-  padding-top: 16px;
+  gap: var(--espacio-2) var(--espacio-5);
+  margin-top: var(--espacio-5);
+  padding-top: var(--espacio-4);
   border-top: 1px solid var(--violeta);
 }
 
@@ -25,7 +25,7 @@
 @media (min-width: 1024px) {
   .cart-summary {
     margin-top: 0;
-    padding: 0 0 16px;
+    padding: 0 0 var(--espacio-4);
     border-top: none;
     border-bottom: 1px solid var(--violeta);
   }

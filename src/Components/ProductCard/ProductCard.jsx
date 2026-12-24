@@ -5,16 +5,28 @@ import './ProductCard.css'
 
 // Muestra un solo producto. Lo recibe por props: el padre decide cuál es.
 function ProductCard({ producto }) {
+  const textoMedallones =
+    producto.medallones === 1
+      ? '1 medallón, con papas'
+      : `${producto.medallones} medallones, con papas`
+
   return (
     // La segunda clase cambia según la categoría, por ejemplo
     // product-card-fase-3. Con ella, el CSS elige el aura.
     <article className={`product-card product-card-${producto.categoriaId}`}>
-      <img
-        className="product-card-foto"
-        src={producto.imagen}
-        alt={`Foto de ${producto.nombre}`}
-        loading="lazy"
-      />
+      <div className="product-card-marco">
+        <img
+          className={
+            producto.disponible
+              ? 'product-card-foto'
+              : 'product-card-foto product-card-foto-agotada'
+          }
+          src={producto.imagen}
+          alt={`Foto de ${producto.nombre}`}
+          loading="lazy"
+        />
+        {!producto.disponible && <p className="product-card-aviso">Agotado</p>}
+      </div>
       <div className="product-card-datos">
         <h3 className="product-card-nombre">
           {/* El CSS estira este enlace: se puede tocar toda la tarjeta. */}
@@ -22,6 +34,10 @@ function ProductCard({ producto }) {
             {producto.nombre}
           </Link>
         </h3>
+        {/* Papas y bebidas no tienen medallones: no se dibuja nada. */}
+        {producto.medallones && (
+          <p className="product-card-medallones">{textoMedallones}</p>
+        )}
         <p className="product-card-descripcion">{producto.descripcion}</p>
         <div className="product-card-compra">
           <p className="product-card-precio">{formatearPrecio(producto.precio)}</p>

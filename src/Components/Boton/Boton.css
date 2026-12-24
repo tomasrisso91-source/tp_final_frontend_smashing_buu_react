@@ -1,0 +1,44 @@
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* 44px es una altura cómoda para tocar con el dedo. */
+  min-height: 44px;
+  padding: var(--espacio-2) var(--espacio-4);
+  background-color: var(--ki);
+  border: 1px solid var(--ki);
+  border-radius: 8px;
+  color: var(--fondo);
+  font: inherit;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.boton:disabled {
+  background-color: transparent;
+  border-color: var(--texto-suave);
+  color: var(--texto-suave);
+  cursor: not-allowed;
+}
+
+/* Solo con mouse: en el celular, el color quedaría pegado después de tocar. */
+@media (hover: hover) {
+  .boton:hover:not(:disabled) {
+    background-color: var(--texto);
+  }
+}
+
+/* Al apretarlo se achica apenas: confirma que se tocó. */
+@media (prefers-reduced-motion: no-preference) {
+  .boton {
+    transition:
+      transform 160ms var(--curva),
+      background-color 160ms ease;
+  }
+
+  .boton:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+}
