@@ -1,0 +1,21 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background-color: var(--fondo-2);
+  border-bottom: 1px solid var(--violeta);
+}
+
+.header-logo {
+  width: 56px;
+  height: 56px;
+}
+
+.header-nombre {
+  margin: 0;
+  color: var(--ki);
+  font-size: 1.5rem;
+  font-weight: bold;
+}

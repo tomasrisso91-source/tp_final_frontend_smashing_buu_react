@@ -1,0 +1,11 @@
+.menu-screen {
+  /* En pantallas muy anchas el contenido no se estira: queda centrado. */
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.menu-screen-titulo {
+  margin: 0 0 24px;
+  text-align: center;
+}

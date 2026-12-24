@@ -1,0 +1,51 @@
+.product-card {
+  display: flex;
+  flex-direction: column;
+  /* Mide 280px, y se achica si no hay lugar. */
+  flex: 0 1 280px;
+  overflow: hidden;
+  background-color: var(--fondo-2);
+  border: 1px solid var(--violeta);
+  border-radius: 12px;
+}
+
+.product-card-foto {
+  width: 100%;
+  /* Todas las fotos ocupan el mismo espacio, sean horizontales o verticales. */
+  aspect-ratio: 4 / 3;
+  /* contain muestra la foto entera, sin cortar las botellas. */
+  object-fit: contain;
+}
+
+.product-card-datos {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 8px;
+  padding: 16px;
+}
+
+.product-card-nombre {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.product-card-descripcion {
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+.product-card-precio {
+  /* El margen automático empuja el precio hacia abajo:
+     queda alineado aunque las descripciones tengan distinto largo. */
+  margin: auto 0 0;
+  color: var(--ki);
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.product-card-agotado {
+  margin: 0;
+  color: var(--rosa);
+  font-weight: bold;
+}

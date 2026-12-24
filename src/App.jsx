@@ -1,18 +1,13 @@
-import './App.css'
+import Header from './Components/Header/Header'
+import MenuScreen from './Screens/MenuScreen/MenuScreen'
 
-// Componente principal. Por ahora muestra una pantalla provisoria:
-// en la etapa 1 la reemplaza el menú.
+// Componente principal: ordena las partes de la página.
 function App() {
   return (
-    <main className="inicio">
-      <img
-        className="inicio-logo"
-        src="/img/logo.webp"
-        alt="Logo de Smashing Buu"
-      />
-      <h1 className="inicio-titulo">Smashing Buu</h1>
-      <p className="inicio-texto">Estamos preparando el menú.</p>
-    </main>
+    <>
+      <Header />
+      <MenuScreen />
+    </>
   )
 }
 
