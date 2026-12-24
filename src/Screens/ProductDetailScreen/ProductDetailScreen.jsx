@@ -1,6 +1,6 @@
 import { useContext } from 'react'
-import { Link } from 'react-router'
 import AddToCartButton from '../../Components/AddToCartButton/AddToCartButton'
+import BackLink from '../../Components/BackLink/BackLink'
 import ErrorMessage from '../../Components/ErrorMessage/ErrorMessage'
 import { ProductDetailContext } from '../../Context/ProductDetailContext'
 import useScrollToTop from '../../hooks/useScrollToTop'
@@ -26,7 +26,7 @@ function ProductDetailScreen() {
 
   return (
     <main>
-      <Link to="/">Volver al menú</Link>
+      <BackLink />
       <article className="product-detail-contenido">
         <img
           className="product-detail-foto"

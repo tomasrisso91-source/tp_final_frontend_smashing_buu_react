@@ -1,0 +1,67 @@
+.order-ticket {
+  max-width: 560px;
+  margin: var(--espacio-5) 0;
+  padding: var(--espacio-5) var(--espacio-4);
+  background-color: var(--fondo-2);
+  border: 1px solid var(--ki);
+  border-radius: 12px;
+  /* El aura de las tarjetas, para festejar el pedido. */
+  box-shadow:
+    0 0 10px rgb(255 197 49 / 45%),
+    0 0 32px rgb(255 197 49 / 25%);
+}
+
+.order-ticket-titulo {
+  margin: 0 0 var(--espacio-3);
+  font-size: 1.25rem;
+}
+
+.order-ticket-dato {
+  margin: 0 0 var(--espacio-1);
+  color: var(--texto-suave);
+}
+
+.order-ticket-lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  margin: var(--espacio-4) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.order-ticket-item,
+.order-ticket-total {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espacio-4);
+}
+
+.order-ticket-subtotal {
+  /* El precio queda en un solo renglón. */
+  white-space: nowrap;
+}
+
+/* La línea punteada separa el total, como en un ticket de papel. */
+.order-ticket-total {
+  margin: 0;
+  padding-top: var(--espacio-4);
+  border-top: 2px dashed var(--texto-suave);
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+/* Es el momento más importante y se ve una sola vez: puede durar más.
+   Entra un instante después del título. */
+@media (prefers-reduced-motion: no-preference) {
+  .order-ticket {
+    transition:
+      transform 500ms var(--curva) 80ms,
+      opacity 500ms var(--curva) 80ms;
+
+    @starting-style {
+      transform: scale(0.95);
+      opacity: 0;
+    }
+  }
+}

@@ -1,7 +1,8 @@
-import { Link, useLocation } from 'react-router'
+import { useLocation } from 'react-router'
+import Boton from '../../Components/Boton/Boton'
 import ErrorMessage from '../../Components/ErrorMessage/ErrorMessage'
+import OrderTicket from '../../Components/OrderTicket/OrderTicket'
 import useScrollToTop from '../../hooks/useScrollToTop'
-import { formatearPrecio } from '../../utils/formatearPrecio'
 import './ConfirmationScreen.css'
 
 // Resumen del pedido confirmado. Lo recibe junto con la navegación.
@@ -21,34 +22,12 @@ function ConfirmationScreen() {
     )
   }
 
-  const renglones = []
-
-  for (const item of pedido.items) {
-    renglones.push(
-      <li className="confirmation-item" key={item.producto.id}>
-        <span>
-          {item.cantidad} x {item.producto.nombre}
-        </span>
-        <span className="confirmation-subtotal">{formatearPrecio(item.subtotal)}</span>
-      </li>,
-    )
-  }
-
   return (
     <main>
       <h1 className="confirmation-titulo">¡Pedido confirmado!</h1>
       <p>Gracias, {pedido.nombre}.</p>
-      <p>
-        {pedido.entrega === 'envio'
-          ? `Envío a: ${pedido.direccion}`
-          : 'Retirás en el local.'}
-      </p>
-      {pedido.aclaraciones && <p>Aclaraciones: {pedido.aclaraciones}</p>}
-
-      <h2>Resumen</h2>
-      <ul className="confirmation-lista">{renglones}</ul>
-      <p className="confirmation-total">Total: {formatearPrecio(pedido.total)}</p>
-      <Link to="/">Volver al menú</Link>
+      <OrderTicket pedido={pedido} />
+      <Boton to="/">Volver al menú</Boton>
     </main>
   )
 }

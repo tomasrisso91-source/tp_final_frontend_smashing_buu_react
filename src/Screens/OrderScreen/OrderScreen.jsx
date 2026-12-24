@@ -1,5 +1,6 @@
 import { useContext } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { useNavigate } from 'react-router'
+import BackLink from '../../Components/BackLink/BackLink'
 import CartItem from '../../Components/CartItem/CartItem'
 import CartSummary from '../../Components/CartSummary/CartSummary'
 import EmptyMessage from '../../Components/EmptyMessage/EmptyMessage'
@@ -32,7 +33,7 @@ function OrderScreen() {
   return (
     <main>
       {/* Si está vacío, el aviso de abajo ya trae su botón al menú. */}
-      {items.length > 0 && <Link to="/">Volver al menú</Link>}
+      {items.length > 0 && <BackLink />}
       <h1 className="order-screen-titulo">Tu pedido</h1>
       {items.length === 0 ? (
         <EmptyMessage

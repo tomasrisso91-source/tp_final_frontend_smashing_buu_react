@@ -1,0 +1,13 @@
+/* Una columna que ocupa, como mínimo, toda la pantalla. */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+/* La página crece y llena el lugar que sobra: aunque tenga
+   poco contenido, el pie y la barra del pedido quedan abajo. */
+.app main {
+  flex: 1 0 auto;
+  width: 100%;
+}

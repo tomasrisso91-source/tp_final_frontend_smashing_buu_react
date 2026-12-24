@@ -1,44 +1,11 @@
 .confirmation-titulo {
-  margin: 0 0 var(--espacio-4);
+  margin: 0 0 var(--espacio-3);
 }
 
-.confirmation-lista {
-  display: flex;
-  flex-direction: column;
-  gap: var(--espacio-2);
-  max-width: 800px;
-  margin: 0;
-  padding: var(--espacio-4);
-  list-style: none;
-  background-color: var(--fondo-2);
-  border: 1px solid var(--ki);
-  border-radius: 12px;
-  /* El aura de las tarjetas, para festejar el pedido. */
-  box-shadow:
-    0 0 10px rgb(255 197 49 / 45%),
-    0 0 32px rgb(255 197 49 / 25%);
-}
-
-.confirmation-item {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--espacio-4);
-}
-
-.confirmation-subtotal {
-  /* El precio queda en un solo renglón. */
-  white-space: nowrap;
-}
-
-.confirmation-total {
-  font-size: 1.5rem;
-  font-weight: bold;
-}
-
-/* Es el momento más importante y se ve una sola vez: puede durar más. */
 @media (prefers-reduced-motion: no-preference) {
-  .confirmation-titulo,
-  .confirmation-lista {
+  .confirmation-titulo {
+    /* Crece desde la izquierda, donde está alineado. */
+    transform-origin: left;
     transition:
       transform 500ms var(--curva),
       opacity 500ms var(--curva);
@@ -47,15 +14,5 @@
       transform: scale(0.95);
       opacity: 0;
     }
-  }
-
-  /* Crece desde la izquierda, donde está alineado. */
-  .confirmation-titulo {
-    transform-origin: left;
-  }
-
-  /* El resumen entra un instante después del título. */
-  .confirmation-lista {
-    transition-delay: 80ms;
   }
 }

@@ -5,6 +5,7 @@ import Hero from '../../Components/Hero/Hero'
 import MenuSection from '../../Components/MenuSection/MenuSection'
 import SearchBar from '../../Components/SearchBar/SearchBar'
 import { categorias, productos } from '../../data/productos'
+import useScrollToTop from '../../hooks/useScrollToTop'
 import { filtrarProductos } from '../../utils/filtrarProductos'
 import './MenuScreen.css'
 
@@ -12,6 +13,7 @@ import './MenuScreen.css'
 function MenuScreen() {
   // Los filtros viven en la dirección: /?categoria=bebidas&buscar=coca
   const [searchParams, setSearchParams] = useSearchParams()
+  useScrollToTop()
 
   // get devuelve null si el parámetro no está: en ese caso se usa ''.
   const categoria = searchParams.get('categoria') ?? ''

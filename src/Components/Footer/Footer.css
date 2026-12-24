@@ -1,0 +1,27 @@
+.footer {
+  padding: var(--espacio-4);
+  border-top: 1px solid var(--borde);
+  color: var(--texto-suave);
+}
+
+/* El mismo ancho que el encabezado, para que los bordes queden alineados. */
+.footer-contenido {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-1) var(--espacio-5);
+  max-width: var(--ancho-contenido);
+  margin: 0 auto;
+}
+
+.footer-texto {
+  margin: 0;
+}
+
+.footer-enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  min-height: 44px;
+}

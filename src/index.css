@@ -42,6 +42,10 @@
   --espacio-5: 24px;
   --espacio-6: 32px;
 
+  /* Ancho máximo del contenido. Lo comparten el encabezado, las páginas
+     y el pie: por eso sus bordes quedan alineados. */
+  --ancho-contenido: 1248px;
+
   /* Ritmo de las animaciones: arranca rápido y frena suave. */
   --curva: cubic-bezier(0.23, 1, 0.32, 1);
 
@@ -78,22 +82,17 @@ body {
 /* Todas las páginas tienen el mismo ancho y el mismo margen:
    al navegar, el borde izquierdo no se mueve. */
 main {
-  max-width: 1280px;
+  /* Se suma el relleno de los dos costados. */
+  max-width: calc(var(--ancho-contenido) + 2 * var(--espacio-4));
   margin: 0 auto;
   padding: var(--espacio-5) var(--espacio-4);
 }
 
 /* En pantallas muy grandes se ensancha, pero sigue centrado. */
 @media (min-width: 1600px) {
-  main {
-    max-width: 1600px;
+  :root {
+    --ancho-contenido: 1568px;
   }
-}
-
-/* Aunque haya poco contenido, la página llena la pantalla: así la barra
-   del pedido queda abajo. Los 122px son el encabezado más la barra. */
-main {
-  min-height: calc(100dvh - 122px);
 }
 
 h1,

@@ -1,0 +1,15 @@
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  /* Alto cómodo para tocarlo con el dedo. */
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .back-link:hover {
+    text-decoration: underline;
+  }
+}

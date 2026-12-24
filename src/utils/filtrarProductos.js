@@ -15,7 +15,11 @@ export function filtrarProductos(productos, categoria, buscar) {
 
   return productos.filter((producto) => {
     const coincideCategoria = categoria === '' || producto.categoriaId === categoria
-    const textoProducto = simplificar(`${producto.nombre} ${producto.descripcion}`)
+    // Busca en todo lo que se lee en la tarjeta y en el detalle.
+    // Papas y bebidas no tienen ingredientes: en ese caso suma un texto vacío.
+    const textoProducto = simplificar(
+      `${producto.nombre} ${producto.descripcion} ${producto.ingredientes ?? ''}`,
+    )
 
     return coincideCategoria && textoProducto.includes(textoBuscado)
   })
