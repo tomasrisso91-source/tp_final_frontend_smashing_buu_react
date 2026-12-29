@@ -1,7 +1,16 @@
 import './FormField.css'
 
 // Un campo de texto con su etiqueta y, si hay, su mensaje de error.
-function FormField({ nombre, etiqueta, valor, error, autoComplete, onChange }) {
+// Con tipo="tel", el celular muestra el teclado de números.
+function FormField({
+  nombre,
+  etiqueta,
+  tipo = 'text',
+  valor,
+  error,
+  autoComplete,
+  onChange,
+}) {
   const idError = `${nombre}-error`
 
   return (
@@ -10,7 +19,7 @@ function FormField({ nombre, etiqueta, valor, error, autoComplete, onChange }) {
       {/* value y onChange lo hacen controlado: muestra siempre el estado. */}
       <input
         className="form-field-input"
-        type="text"
+        type={tipo}
         id={nombre}
         name={nombre}
         value={valor}

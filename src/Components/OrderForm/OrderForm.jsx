@@ -14,14 +14,25 @@ function OrderForm({ total, onConfirmar }) {
     <form className="order-form" onSubmit={handleSubmit}>
       <h2 className="order-form-titulo">Tus datos</h2>
 
-      <FormField
-        nombre="nombre"
-        etiqueta="Nombre"
-        valor={valores.nombre}
-        error={errores.nombre}
-        autoComplete="name"
-        onChange={handleChange}
-      />
+      <div className="order-form-contacto">
+        <FormField
+          nombre="nombre"
+          etiqueta="Nombre"
+          valor={valores.nombre}
+          error={errores.nombre}
+          autoComplete="name"
+          onChange={handleChange}
+        />
+        <FormField
+          nombre="telefono"
+          etiqueta="Teléfono"
+          tipo="tel"
+          valor={valores.telefono}
+          error={errores.telefono}
+          autoComplete="tel"
+          onChange={handleChange}
+        />
+      </div>
 
       <fieldset className="order-form-entrega">
         <legend className="order-form-pregunta">¿Cómo lo recibís?</legend>

@@ -26,22 +26,17 @@
   }
 
   .order-screen-cierre {
-    flex: 0 0 380px;
+    flex: 0 0 420px;
     min-width: 0;
-    /* Queda a la vista, debajo del encabezado, mientras se recorre la lista.
-       Si la pantalla es baja y no entra, tiene su propio scroll. */
-    position: sticky;
-    top: 120px;
-    max-height: calc(100dvh - 128px);
-    overflow-y: auto;
-    scrollbar-width: thin;
   }
 }
 
-/* Acá el encabezado es más bajo: la columna puede subir y ser más alta. */
-@media (min-width: 1100px) {
+/* Si la ventana tiene alto suficiente, la columna queda a la vista debajo del
+   encabezado mientras se recorre la lista. Si no, se mueve con la página:
+   nunca hay un scroll adentro de otro. */
+@media (min-width: 1100px) and (min-height: 620px) {
   .order-screen-cierre {
+    position: sticky;
     top: 92px;
-    max-height: calc(100dvh - 96px);
   }
 }

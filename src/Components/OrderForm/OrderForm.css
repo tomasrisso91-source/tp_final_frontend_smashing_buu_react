@@ -14,6 +14,19 @@
   font-size: 1.25rem;
 }
 
+/* Nombre y teléfono: uno al lado del otro si cada uno puede medir 170px.
+   En el celular no entran y quedan uno abajo del otro. */
+.order-form-contacto {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-3);
+}
+
+.order-form-contacto .form-field {
+  flex: 1 1 170px;
+  min-width: 0;
+}
+
 .order-form-entrega {
   /* El navegador le pone un ancho mínimo: sin esto podría desbordar. */
   min-width: 0;

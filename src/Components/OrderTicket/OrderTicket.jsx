@@ -24,6 +24,7 @@ function OrderTicket({ pedido }) {
           ? `Envío a: ${pedido.direccion}`
           : 'Retirás en el local.'}
       </p>
+      <p className="order-ticket-dato">Teléfono: {pedido.telefono}</p>
       {pedido.aclaraciones && (
         <p className="order-ticket-dato">Aclaraciones: {pedido.aclaraciones}</p>
       )}

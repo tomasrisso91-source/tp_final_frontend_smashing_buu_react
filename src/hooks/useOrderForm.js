@@ -3,6 +3,7 @@ import { validarPedido } from '../utils/validations'
 
 const VALORES_INICIALES = {
   nombre: '',
+  telefono: '',
   entrega: 'retiro',
   direccion: '',
   aclaraciones: '',
@@ -38,6 +39,7 @@ function useOrderForm(onConfirmar) {
 
     onConfirmar({
       nombre: valores.nombre.trim(),
+      telefono: valores.telefono.trim(),
       entrega: valores.entrega,
       direccion: valores.entrega === 'envio' ? valores.direccion.trim() : '',
       aclaraciones: valores.aclaraciones.trim(),
