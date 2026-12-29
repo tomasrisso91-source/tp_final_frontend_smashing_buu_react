@@ -1,15 +1,24 @@
+/* Capa de afuera: dibuja el contorno dorado y el resplandor. drop-shadow sigue
+   la forma del papel, con sus dientes; box-shadow haría un rectángulo. */
 .order-ticket {
-  max-width: 560px;
+  max-width: 480px;
   /* auto a los costados lo centra, igual que al título y al botón. */
   margin: var(--espacio-5) auto;
-  padding: var(--espacio-5) var(--espacio-4);
+  filter: drop-shadow(0 0 1px var(--ki)) drop-shadow(0 0 1px var(--ki))
+    drop-shadow(0 0 14px rgb(255 197 49 / 35%));
+}
+
+/* El papel. La máscara es un molde: se ve solo lo que queda adentro. Son dos
+   mitades hechas de triángulos repetidos, una con las puntas hacia arriba
+   y otra hacia abajo. round ajusta el ancho para que entren dientes enteros. */
+.order-ticket-papel {
+  padding: var(--espacio-6) var(--espacio-5);
   background-color: var(--fondo-2);
-  border: 1px solid var(--ki);
-  border-radius: 20px;
-  /* Un resplandor dorado, para festejar el pedido. */
-  box-shadow:
-    0 0 10px rgb(255 197 49 / 45%),
-    0 0 32px rgb(255 197 49 / 25%);
+  mask:
+    conic-gradient(from 135deg at top, transparent, black 1deg 89deg, transparent 90deg)
+      top / 20px 51% round no-repeat,
+    conic-gradient(from -45deg at bottom, transparent, black 1deg 89deg, transparent 90deg)
+      bottom / 20px 51% round no-repeat;
 }
 
 .order-ticket-titulo {
