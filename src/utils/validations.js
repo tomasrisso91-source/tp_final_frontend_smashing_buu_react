@@ -5,8 +5,9 @@ function estaVacio(texto) {
 
 // Entre 10 y 13 números: alcanza con el código de área, y entra también +54 9.
 function esTelefono(texto) {
-  // Saca espacios, paréntesis, guiones y el +, para que se escriba como se quiera.
-  const numeros = texto.replace(/[\s()+-]/g, '')
+  // Saca espacios, paréntesis, guiones, puntos, barras y el +: se puede escribir
+  // con cualquiera de esos separadores.
+  const numeros = texto.replace(/[\s()+./-]/g, '')
   return /^[0-9]{10,13}$/.test(numeros)
 }
 

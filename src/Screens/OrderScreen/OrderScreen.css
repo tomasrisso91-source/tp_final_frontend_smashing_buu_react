@@ -31,10 +31,11 @@
   }
 }
 
-/* Si la ventana tiene alto suficiente, la columna queda a la vista debajo del
+/* 720px es lo que mide el formulario completo, con todos sus errores.
+   Si la ventana tiene ese alto, la columna queda a la vista debajo del
    encabezado mientras se recorre la lista. Si no, se mueve con la página:
    nunca hay un scroll adentro de otro. */
-@media (min-width: 1100px) and (min-height: 620px) {
+@media (min-width: 1100px) and (min-height: 720px) {
   .order-screen-cierre {
     position: sticky;
     top: 92px;
