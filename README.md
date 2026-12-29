@@ -4,6 +4,11 @@ Trabajo Final de Frontend, Diplomatura en Desarrollo Full Stack (UTN).
 
 **Página publicada:** https://tp-final-frontend-smashing-buu-reac.vercel.app
 
+<p>
+  <img src="docs/menu-computadora.webp" alt="Menú en la computadora, con cuatro hamburguesas por fila" width="580">
+  <img src="docs/ventana-celular.webp" alt="Ventana para elegir fase y cantidad en el celular" width="170">
+</p>
+
 ## Desafío elegido
 
 Una tienda de hamburguesas para ver el menú y armar un pedido desde el celular o la computadora. Permite:
@@ -97,6 +102,12 @@ Las papas y las bebidas no tienen fases: se agregan directo, sin la ventana.
 
 - **Fotos de distinto formato:** las hamburguesas son horizontales y las bebidas, verticales. Todas ocupan el mismo espacio con `aspect-ratio`; las hamburguesas lo llenan con `object-fit: cover` y las bebidas se ven enteras con `contain`.
 - **Categorías en el celular:** no entraban al lado del logo y del pedido. Probé un menú desplegable, pero las escondía. Quedaron a la vista en un segundo renglón, con nombres cortos.
+
+## Mejoras a futuro
+
+- Guardar el carrito en `localStorage`, para que no se pierda al recargar.
+- Enviar el pedido a un servidor, que calcule el total y controle el stock.
+- Traer los productos de una base de datos, en lugar de un archivo.
 
 ## Cómo ejecutarlo
 
