@@ -1,79 +1,121 @@
+/* Grilla con nombres: cada parte dice en qué zona va.
+   El precio por unidad está al final: al aparecer, no mueve los botones. */
 .cart-item {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  /* La columna de la foto es fija: con auto, se achicaría si falta lugar. */
+  grid-template-columns: 72px 1fr auto;
+  grid-template-areas:
+    'foto nombre subtotal'
+    'foto cantidad quitar'
+    '. precio precio';
   align-items: center;
-  gap: var(--espacio-4);
-  padding: var(--espacio-4);
+  column-gap: var(--espacio-3);
+  padding: var(--espacio-3);
   background-color: var(--vidrio);
   border: 1px solid var(--borde);
   border-radius: 14px;
 }
 
 .cart-item-foto {
-  width: 80px;
-  height: 60px;
+  grid-area: foto;
+  /* La misma proporción que las fotos de comida: la llenan justo.
+     Las botellas son angostas y se ven enteras, con fondo a los costados. */
+  width: 72px;
+  height: 54px;
   object-fit: contain;
   background-color: var(--fondo-2);
-  border: 1px solid rgb(255 197 49 / 35%);
-  border-radius: 8px;
-}
-
-.cart-item-datos {
-  flex: 1 1 140px;
+  border-radius: 10px;
 }
 
 .cart-item-nombre {
-  margin: 0;
+  grid-area: nombre;
+  margin: 0 0 var(--espacio-1);
   font-family: var(--letra-marca);
-  font-size: 1.25rem;
-}
-
-.cart-item-precio {
-  margin: 0;
-  color: var(--texto-suave);
-}
-
-.cart-item-acciones {
-  /* En pantallas chicas ocupa todo el renglón de abajo. */
-  flex-grow: 1;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--espacio-2) var(--espacio-4);
-}
-
-.cart-item-quitar {
-  min-height: 44px;
-  padding: var(--espacio-2);
-  background-color: transparent;
-  border: none;
-  color: var(--rosa);
-  font: inherit;
-  text-decoration: underline;
-  cursor: pointer;
+  font-size: 1.1875rem;
 }
 
 .cart-item-subtotal {
-  min-width: 90px;
-  /* El margen automático lo empuja a la derecha. */
-  margin: 0 0 0 auto;
+  grid-area: subtotal;
+  margin: 0;
   color: var(--ki);
-  font-family: var(--letra-titulos);
   font-weight: 700;
   text-align: right;
+  white-space: nowrap;
 }
 
-/* Con más lugar entra al lado del nombre y ocupa solo lo necesario. */
-@media (min-width: 768px) {
-  .cart-item-acciones {
-    flex-grow: 0;
+.cart-item .quantity-selector {
+  grid-area: cantidad;
+}
+
+.cart-item-quitar {
+  grid-area: quitar;
+  /* Contra la derecha. El margen negativo alinea el dibujo con el subtotal,
+     sin achicar la zona que se toca. */
+  justify-self: end;
+  margin-right: calc(-1 * var(--espacio-3));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  border-radius: 50%;
+  color: var(--texto-suave);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .cart-item-quitar:hover {
+    background-color: var(--vidrio);
+    color: var(--rosa);
   }
 }
 
-/* Con el formulario al lado hay menos lugar: vuelven a ocupar todo el espacio
-   libre, así el subtotal queda a la derecha aunque bajen de renglón. */
-@media (min-width: 1024px) {
-  .cart-item-acciones {
-    flex-grow: 1;
+.cart-item-precio {
+  grid-area: precio;
+  margin: var(--espacio-1) 0 0;
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+}
+
+/* En los celulares más angostos no entran la foto, los botones y el subtotal
+   uno al lado del otro: los botones pasan debajo de la foto. */
+@media (max-width: 399px) {
+  .cart-item {
+    grid-template-columns: 56px 1fr auto;
+    grid-template-areas:
+      'foto nombre subtotal'
+      'cantidad cantidad quitar'
+      'precio precio precio';
+  }
+
+  .cart-item-foto {
+    width: 56px;
+    height: 42px;
+  }
+
+  .cart-item .quantity-selector {
+    margin-top: var(--espacio-1);
+  }
+}
+
+/* Con más lugar entra todo en un renglón; el precio va debajo del nombre. */
+@media (min-width: 600px) {
+  .cart-item {
+    /* El ancho fijo del subtotal alinea los renglones entre sí. */
+    grid-template-columns: 72px 1fr auto 100px auto;
+    grid-template-areas:
+      'foto nombre cantidad subtotal quitar'
+      'foto precio cantidad subtotal quitar';
+    /* Sin precio por unidad, el nombre toma todo el alto y queda centrado. */
+    grid-template-rows: 1fr auto;
+  }
+
+  .cart-item-nombre,
+  .cart-item-precio {
+    margin: 0;
   }
 }

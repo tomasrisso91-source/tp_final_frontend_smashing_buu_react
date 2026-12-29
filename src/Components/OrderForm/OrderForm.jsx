@@ -1,12 +1,13 @@
-import { FaRocket, FaStore } from 'react-icons/fa'
 import useOrderForm from '../../hooks/useOrderForm'
+import { formatearPrecio } from '../../utils/formatearPrecio'
 import Boton from '../Boton/Boton'
 import FormField from '../FormField/FormField'
 import OptionCard from '../OptionCard/OptionCard'
 import './OrderForm.css'
 
 // Formulario del pedido. Cuando los datos son válidos, avisa con onConfirmar.
-function OrderForm({ onConfirmar }) {
+// Recibe el total solo para mostrarlo en el botón.
+function OrderForm({ total, onConfirmar }) {
   const { valores, errores, handleChange, handleSubmit } = useOrderForm(onConfirmar)
 
   return (
@@ -24,24 +25,24 @@ function OrderForm({ onConfirmar }) {
 
       <fieldset className="order-form-entrega">
         <legend className="order-form-pregunta">¿Cómo lo recibís?</legend>
-        <OptionCard
-          nombre="entrega"
-          valor="retiro"
-          elegida={valores.entrega === 'retiro'}
-          icono={<FaStore />}
-          onChange={handleChange}
-        >
-          Retiro en el local
-        </OptionCard>
-        <OptionCard
-          nombre="entrega"
-          valor="envio"
-          elegida={valores.entrega === 'envio'}
-          icono={<FaRocket />}
-          onChange={handleChange}
-        >
-          Envío a domicilio
-        </OptionCard>
+        <div className="order-form-opciones">
+          <OptionCard
+            nombre="entrega"
+            valor="retiro"
+            elegida={valores.entrega === 'retiro'}
+            titulo="Retiro"
+            detalle="en el local"
+            onChange={handleChange}
+          />
+          <OptionCard
+            nombre="entrega"
+            valor="envio"
+            elegida={valores.entrega === 'envio'}
+            titulo="Envío"
+            detalle="a domicilio"
+            onChange={handleChange}
+          />
+        </div>
       </fieldset>
 
       {valores.entrega === 'envio' && (
@@ -62,7 +63,7 @@ function OrderForm({ onConfirmar }) {
         onChange={handleChange}
       />
 
-      <Boton type="submit">Confirmar pedido</Boton>
+      <Boton type="submit">Confirmar pedido · {formatearPrecio(total)}</Boton>
     </form>
   )
 }

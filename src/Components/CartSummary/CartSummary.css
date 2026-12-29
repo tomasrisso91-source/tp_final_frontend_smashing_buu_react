@@ -4,8 +4,8 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--espacio-2) var(--espacio-5);
-  margin-top: var(--espacio-5);
-  padding-top: var(--espacio-4);
+  margin-top: var(--espacio-4);
+  padding-top: var(--espacio-3);
   border-top: 1px solid var(--borde);
 }
 
@@ -21,7 +21,6 @@
 
 .cart-summary-precio {
   color: var(--rosa);
-  font-family: var(--letra-titulos);
   font-size: 1.5rem;
   font-weight: 700;
 }
@@ -30,7 +29,7 @@
 @media (min-width: 1024px) {
   .cart-summary {
     margin-top: 0;
-    padding: 0 0 var(--espacio-4);
+    padding: 0 0 var(--espacio-3);
     border-top: none;
     border-bottom: 1px solid var(--borde);
   }

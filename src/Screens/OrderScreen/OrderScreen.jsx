@@ -46,7 +46,7 @@ function OrderScreen() {
           {/* Agrupa el total y el formulario para que vayan juntos a la derecha. */}
           <div className="order-screen-cierre">
             <CartSummary cantidadTotal={cantidadTotal} total={total} />
-            <OrderForm onConfirmar={confirmarPedido} />
+            <OrderForm total={total} onConfirmar={confirmarPedido} />
           </div>
         </div>
       )}
