@@ -6,19 +6,27 @@
   /* 44px es una altura cómoda para tocar con el dedo. */
   min-height: 44px;
   padding: var(--espacio-2) var(--espacio-4);
-  background-color: var(--ki);
   border: 1px solid var(--ki);
-  border-radius: 10px;
-  color: var(--fondo);
-  font-family: var(--letra-titulos);
-  font-size: 0.8125rem;
+  border-radius: 24px;
+  font-family: var(--letra-marca);
+  font-size: 1.0625rem;
   font-weight: 700;
   letter-spacing: 1px;
-  line-height: 1.4;
+  line-height: 1.2;
   text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
   transition: background-color 160ms ease;
+}
+
+.boton-lleno {
+  background-color: var(--ki);
+  color: var(--fondo);
+}
+
+.boton-borde {
+  background-color: transparent;
+  color: var(--ki);
 }
 
 .boton:disabled {
@@ -30,8 +38,14 @@
 
 /* Solo con mouse: en el celular, el color quedaría pegado después de tocar. */
 @media (hover: hover) {
-  .boton:hover:not(:disabled) {
+  .boton-lleno:hover:not(:disabled) {
     background-color: var(--texto);
+  }
+
+  /* El de borde se llena de amarillo. */
+  .boton-borde:hover:not(:disabled) {
+    background-color: var(--ki);
+    color: var(--fondo);
   }
 }
 

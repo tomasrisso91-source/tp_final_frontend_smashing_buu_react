@@ -5,8 +5,6 @@
   display: flex;
   flex-direction: column;
   gap: var(--espacio-3);
-  /* En el celular ocupa el renglón entero. */
-  flex: 0 1 100%;
   min-width: 0;
   padding: var(--espacio-3);
   background-color: var(--vidrio);
@@ -90,19 +88,24 @@
   gap: var(--espacio-2);
 }
 
-/* Nombre a la izquierda y etiqueta a la derecha. Si no entran, la etiqueta baja. */
-.product-card-cabeza {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--espacio-2);
+/* En la tarjeta la etiqueta es un texto chico arriba del nombre, sin borde
+   ni fondo: informa sin tapar la foto. */
+.product-card .category-tag {
+  /* Acerca el nombre: los dos se leen juntos. */
+  margin-bottom: calc(-1 * var(--espacio-1));
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  color: var(--texto-suave);
+  font-family: var(--letra-marca);
+  font-size: 0.8125rem;
+  letter-spacing: 1px;
 }
 
 .product-card-nombre {
   margin: 0;
   font-family: var(--letra-marca);
-  font-size: 1.3125rem;
+  font-size: 1.375rem;
   line-height: 1.2;
 }
 
@@ -135,10 +138,9 @@
   font-size: 0.9375rem;
 }
 
-/* En el celular, precio y botón van en el mismo renglón. */
+/* Precio y botón en el mismo renglón. */
 .product-card-compra {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--espacio-2);
@@ -150,6 +152,7 @@
 .product-card-precio {
   margin: 0;
   color: var(--rosa);
+  white-space: nowrap;
   font-size: 1.375rem;
   font-weight: 800;
 }
@@ -159,11 +162,9 @@
   position: relative;
 }
 
-/* Dos por renglón. A la mitad se le descuenta su parte
-   del espacio entre tarjetas. El botón pasa abajo del precio. */
-@media (min-width: 600px) {
+/* Desde acá hay dos o más por renglón: el botón pasa abajo del precio. */
+@media (min-width: 560px) {
   .product-card {
-    flex-basis: calc(50% - 12px);
     padding: var(--espacio-4);
   }
 
@@ -178,20 +179,6 @@
 
   .product-card-precio {
     font-size: 1.625rem;
-  }
-}
-
-/* Tres por renglón. */
-@media (min-width: 1024px) {
-  .product-card {
-    flex-basis: calc(33.33% - 16px);
-  }
-}
-
-/* Cuatro por renglón. */
-@media (min-width: 1240px) {
-  .product-card {
-    flex-basis: calc(25% - 18px);
   }
 }
 

@@ -1,11 +1,12 @@
 import './PattyInfo.css'
 
-// Cuánta carne trae una hamburguesa. Se usa en la tarjeta y en el detalle.
-function PattyInfo({ medallones }) {
+// Cuánta carne trae una hamburguesa. conPapas suma "Incluye papas": en las
+// tarjetas no se pide, porque el menú ya lo dice una vez para todas.
+function PattyInfo({ medallones, conPapas = false }) {
   return (
     <p className="patty-info">
       {medallones === 1 ? '1 medallón' : `${medallones} medallones`} de 120 g
-      <span className="patty-info-papas">Incluye papas</span>
+      {conPapas && <span className="patty-info-papas">Incluye papas</span>}
     </p>
   )
 }

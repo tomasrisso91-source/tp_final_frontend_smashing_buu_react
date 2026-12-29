@@ -1,20 +1,36 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { productos } from '../data/productos'
+
+// Cuánto queda a la vista el aviso de "Agregaste...", en milisegundos.
+const DURACION_AVISO = 3000
 
 // Lógica del carrito: el estado y las funciones que lo cambian.
 function useCart() {
   // Cada elemento guarda solo el id y la cantidad: { id: 'gohan', cantidad: 2 }
   const [carrito, setCarrito] = useState([])
+  // Lo último que se agregó, para confirmarlo en pantalla. null: no hay aviso.
+  const [aviso, setAviso] = useState(null)
 
-  function agregarProducto(id) {
+  // Se ejecuta solo cuando cambia el aviso: el resto del carrito no lo afecta.
+  useEffect(() => {
+    const reloj = setTimeout(() => setAviso(null), DURACION_AVISO)
+
+    // Si llega otro aviso antes, se cancela este reloj y arranca uno nuevo.
+    return () => clearTimeout(reloj)
+  }, [aviso])
+
+  // Si no le pasan cantidad, agrega una unidad.
+  function agregarProducto(id, cantidad = 1) {
     const elemento = carrito.find((elemento) => elemento.id === id)
 
     if (elemento) {
-      cambiarCantidad(id, elemento.cantidad + 1)
+      cambiarCantidad(id, elemento.cantidad + cantidad)
     } else {
       // Lista nueva: todo lo que había, más el producto agregado.
-      setCarrito([...carrito, { id: id, cantidad: 1 }])
+      setCarrito([...carrito, { id: id, cantidad: cantidad }])
     }
+
+    setAviso({ id: id, cantidad: cantidad })
   }
 
   function cambiarCantidad(id, cantidad) {
@@ -35,10 +51,13 @@ function useCart() {
   function quitarProducto(id) {
     // filter arma una lista nueva con los que cumplen la condición.
     setCarrito(carrito.filter((elemento) => elemento.id !== id))
+    // "Agregaste..." ya no sería cierto.
+    setAviso(null)
   }
 
   function vaciarCarrito() {
     setCarrito([])
+    setAviso(null)
   }
 
   // Lo que sigue no se guarda en el estado: se calcula cada vez a partir
@@ -60,6 +79,7 @@ function useCart() {
     items,
     cantidadTotal,
     total,
+    aviso,
     agregarProducto,
     cambiarCantidad,
     quitarProducto,

@@ -1,12 +1,26 @@
+/* En el celular, una tarjeta por renglón. */
 .product-list {
-  display: flex;
-  /* Las tarjetas que no entran en el renglón pasan al siguiente. */
-  flex-wrap: wrap;
+  display: grid;
   gap: var(--espacio-4);
 }
 
-@media (min-width: 600px) {
+/* Desde acá la grilla decide sola cuántas columnas entran: cada tarjeta mide
+   240px como mínimo y las de un renglón se reparten todo el ancho por igual. */
+@media (min-width: 560px) {
+  .product-list {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
   .product-list {
     gap: var(--espacio-5);
+  }
+}
+
+/* En pantallas grandes entrarían más, pero cuatro es el máximo. */
+@media (min-width: 1240px) {
+  .product-list {
+    grid-template-columns: repeat(4, 1fr);
   }
 }

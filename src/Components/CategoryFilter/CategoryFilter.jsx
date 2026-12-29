@@ -2,18 +2,18 @@ import { Link, useLocation, useSearchParams } from 'react-router'
 import { categorias } from '../../data/productos'
 import './CategoryFilter.css'
 
-// Enlaces a cada categoría. No guarda cuál está elegida: la lee de la dirección.
+// Pestañas con las categorías, siempre a la vista. No guarda cuál está elegida: la lee de la dirección.
 function CategoryFilter() {
   const [searchParams] = useSearchParams()
   const { pathname } = useLocation()
   const estaEnElMenu = pathname === '/'
   const elegida = searchParams.get('categoria') ?? ''
 
-  // 'Menú' no es una categoría real: su id vacío significa "sin filtro".
-  const opciones = [{ id: '', nombre: 'Menú' }, ...categorias]
+  // 'Todo' no es una categoría real: su id vacío significa "sin filtro".
+  const opciones = [{ id: '', nombre: 'Todo' }, ...categorias]
   const enlaces = []
 
-  for (const { id, nombre, fase, tamano } of opciones) {
+  for (const { id, nombre, tamano } of opciones) {
     // Copia los parámetros para cambiar la categoría sin perder la búsqueda.
     const parametros = new URLSearchParams(searchParams)
 
@@ -25,9 +25,7 @@ function CategoryFilter() {
 
     enlaces.push(
       <Link
-        className={
-          fase ? 'category-filter-enlace category-filter-fase' : 'category-filter-enlace'
-        }
+        className="category-filter-enlace"
         key={id}
         to={`/?${parametros}`}
         // Dentro del menú reemplaza la dirección: Atrás vuelve a la página
@@ -37,9 +35,8 @@ function CategoryFilter() {
         state={{ irAlMenu: true }}
         aria-current={estaEnElMenu && id === elegida ? 'page' : undefined}
       >
-        {/* El espacio evita que el lector de pantalla lea "SimpleFase 1". */}
-        {tamano && <span className="category-filter-tamano">{tamano} </span>}
-        {nombre}
+        {/* Nombres cortos, para que entren todas: "Simple" en lugar de "Fase 1". */}
+        {tamano ?? nombre}
       </Link>,
     )
   }

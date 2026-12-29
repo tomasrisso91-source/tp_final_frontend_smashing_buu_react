@@ -39,7 +39,7 @@ function ProductDetailScreen() {
           <CategoryTag categoriaId={producto.categoriaId} />
           <h1 className="product-detail-nombre">{producto.nombre}</h1>
           {/* Papas y bebidas no tienen medallones: no se dibuja nada. */}
-          {producto.medallones && <PattyInfo medallones={producto.medallones} />}
+          {producto.medallones && <PattyInfo medallones={producto.medallones} conPapas />}
           <p className="product-detail-descripcion">{producto.descripcion}</p>
           <p className="product-detail-precio">{formatearPrecio(producto.precio)}</p>
           <AddToCartButton producto={producto} />

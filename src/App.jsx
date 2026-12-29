@@ -1,4 +1,5 @@
 import { Route, Routes } from 'react-router'
+import AddedNotice from './Components/AddedNotice/AddedNotice'
 import CartBar from './Components/CartBar/CartBar'
 import Footer from './Components/Footer/Footer'
 import Header from './Components/Header/Header'
@@ -32,6 +33,7 @@ function App() {
       </Routes>
       <Footer />
       <CartBar />
+      <AddedNotice />
     </div>
   )
 }

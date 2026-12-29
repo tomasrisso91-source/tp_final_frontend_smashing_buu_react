@@ -3,7 +3,7 @@ import EmptyMessage from '../../Components/EmptyMessage/EmptyMessage'
 import Hero from '../../Components/Hero/Hero'
 import ProductList from '../../Components/ProductList/ProductList'
 import SearchBar from '../../Components/SearchBar/SearchBar'
-import { productos } from '../../data/productos'
+import { categorias, productos } from '../../data/productos'
 import useScrollToMenu from '../../hooks/useScrollToMenu'
 import useScrollToTop from '../../hooks/useScrollToTop'
 import { filtrarProductos } from '../../utils/filtrarProductos'
@@ -19,7 +19,18 @@ function MenuScreen() {
   const categoria = searchParams.get('categoria') ?? ''
   const buscar = searchParams.get('buscar') ?? ''
   const menuRef = useScrollToMenu()
+  // Sin categoría, o si no existe, find devuelve undefined.
+  const elegida = categorias.find(({ id }) => id === categoria)
   const productosFiltrados = filtrarProductos(productos, categoria, buscar)
+
+  // some responde true si al menos uno cumple la condición.
+  const hayHamburguesas = productosFiltrados.some((producto) => producto.medallones)
+  let titulo = 'Nuestro menú'
+
+  if (elegida) {
+    // Las hamburguesas llevan también el tamaño: "Simple · Fase 1".
+    titulo = elegida.tamano ? `${elegida.tamano} · ${elegida.nombre}` : elegida.nombre
+  }
 
   function cambiarBusqueda(texto) {
     // Copia los parámetros para cambiar la búsqueda sin perder la categoría.
@@ -40,9 +51,12 @@ function MenuScreen() {
       <Hero />
       {/* id="menu" es el destino del botón "Elegí tu burger" de la portada. */}
       <div className="menu-screen-encabezado" id="menu" ref={menuRef}>
-        <h2 className="menu-screen-titulo">Nuestro menú</h2>
+        <h2 className="menu-screen-titulo">{titulo}</h2>
         <SearchBar valor={buscar} onCambiar={cambiarBusqueda} />
       </div>
+      {hayHamburguesas && (
+        <p className="menu-screen-nota">Todas las hamburguesas incluyen papas.</p>
+      )}
       {productosFiltrados.length === 0 ? (
         <EmptyMessage
           texto="No encontramos productos con ese filtro."

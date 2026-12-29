@@ -1,0 +1,51 @@
+/* Fijo sobre la página, por encima de la barra "Ver pedido". */
+.added-notice {
+  position: fixed;
+  right: var(--espacio-4);
+  bottom: 80px;
+  left: var(--espacio-4);
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  /* Los toques lo atraviesan: no molesta mientras está. */
+  pointer-events: none;
+}
+
+.added-notice-texto {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  margin: 0;
+  padding: var(--espacio-3) var(--espacio-5);
+  background-color: var(--fondo-2);
+  border: 1px solid var(--ki);
+  border-radius: 24px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 60%);
+  font-weight: 600;
+}
+
+.added-notice-icono {
+  flex-shrink: 0;
+  color: var(--ki);
+}
+
+/* Sin la barra de abajo, va más cerca del borde. */
+@media (min-width: 768px) {
+  .added-notice {
+    bottom: var(--espacio-5);
+  }
+}
+
+/* Sube apenas al aparecer. */
+@media (prefers-reduced-motion: no-preference) {
+  .added-notice-texto {
+    transition:
+      transform 200ms var(--curva),
+      opacity 200ms var(--curva);
+
+    @starting-style {
+      transform: translateY(12px);
+      opacity: 0;
+    }
+  }
+}

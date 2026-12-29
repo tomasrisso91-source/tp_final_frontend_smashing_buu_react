@@ -1,0 +1,144 @@
+/* En el celular es una hoja baja: sale desde abajo y va de lado a lado. */
+.product-modal {
+  width: 100%;
+  max-width: 100%;
+  /* El margen automático de arriba la empuja contra el borde de abajo. */
+  margin: auto 0 0;
+  padding: 0;
+  background-color: var(--fondo-2);
+  border: solid var(--borde);
+  border-width: 1px 0 0;
+  border-radius: 20px 20px 0 0;
+  color: var(--texto);
+}
+
+/* El fondo que tapa la página. Lo dibuja el navegador detrás de la ventana. */
+.product-modal::backdrop {
+  background-color: rgb(2 3 10 / 75%);
+  backdrop-filter: blur(4px);
+}
+
+/* Mientras la ventana está abierta, la página de atrás no se mueve. */
+body:has(.product-modal[open]) {
+  overflow: hidden;
+}
+
+.product-modal-contenido {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+  padding: var(--espacio-4);
+}
+
+/* Foto chica, nombre y botón de cerrar, en un renglón. */
+.product-modal-cabeza {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+}
+
+.product-modal-foto {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.product-modal-datos {
+  /* Ocupa el lugar que sobra y empuja el botón a la derecha. */
+  flex: 1;
+  min-width: 0;
+}
+
+.product-modal-titulo {
+  margin: 0;
+  font-family: var(--letra-marca);
+  font-size: 1.375rem;
+}
+
+.product-modal-datos .patty-info {
+  color: var(--texto-suave);
+  font-weight: 400;
+}
+
+.product-modal-cerrar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  border-radius: 50%;
+  color: var(--texto-suave);
+  font-size: 1.125rem;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .product-modal-cerrar:hover {
+    background-color: var(--vidrio);
+    color: var(--texto);
+  }
+}
+
+.product-modal-fases {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.product-modal-pregunta {
+  margin-bottom: var(--espacio-2);
+  padding: 0;
+  color: var(--texto-suave);
+  font-size: 0.9375rem;
+}
+
+/* Las fases van una al lado de la otra: ocupan un solo renglón. */
+.product-modal-opciones {
+  display: flex;
+  gap: var(--espacio-2);
+}
+
+.product-modal-pie {
+  display: flex;
+  gap: var(--espacio-3);
+}
+
+.product-modal-pie .quantity-selector {
+  flex-shrink: 0;
+}
+
+.product-modal-pie .boton {
+  flex: 1;
+  padding: var(--espacio-2);
+}
+
+/* Con más lugar es una ventana chica en el centro. */
+@media (min-width: 560px) {
+  .product-modal {
+    width: 400px;
+    margin: auto;
+    border-width: 1px;
+    border-radius: 20px;
+  }
+}
+
+/* Sube desde abajo al abrirse. */
+@media (prefers-reduced-motion: no-preference) {
+  .product-modal[open] {
+    transition:
+      transform 280ms var(--curva),
+      opacity 280ms var(--curva);
+
+    @starting-style {
+      transform: translateY(40px);
+      opacity: 0;
+    }
+  }
+}

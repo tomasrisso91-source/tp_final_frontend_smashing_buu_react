@@ -1,38 +1,26 @@
-/* En el celular, tres por renglón. */
+/* Todas las categorías en un renglón, también en el celular. */
 .category-filter {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--espacio-3) var(--espacio-2);
-  justify-items: center;
+  display: flex;
 }
 
 .category-filter-enlace {
-  /* Referencia para la línea de abajo. */
+  /* Referencia para la línea de la elegida. */
   position: relative;
   display: flex;
-  flex-direction: column;
+  /* Se reparten el ancho: no queda espacio muerto entre una y otra. */
+  flex: 1 1 auto;
   align-items: center;
   justify-content: center;
-  /* 44px es una altura cómoda para tocar con el dedo. */
+  /* Cómodo para tocar con el dedo. */
   min-height: 44px;
   color: var(--texto-suave);
   font-family: var(--letra-marca);
-  font-weight: 600;
-  letter-spacing: 1.5px;
-  line-height: 1.2;
+  /* Un poco más chica en los celulares angostos. */
+  font-size: clamp(0.875rem, 4vw, 1rem);
+  font-weight: 700;
   text-decoration: none;
   text-transform: uppercase;
   white-space: nowrap;
-}
-
-/* order las pasa al segundo renglón: las tres fases quedan juntas. */
-.category-filter-fase {
-  order: 1;
-}
-
-.category-filter-tamano {
-  font-size: 0.75rem;
-  letter-spacing: 1px;
 }
 
 /* aria-current marca la categoría elegida: amarillo y con una línea abajo. */
@@ -43,11 +31,12 @@
 .category-filter-enlace[aria-current]::after {
   content: '';
   position: absolute;
-  right: 0;
+  right: 4px;
   bottom: 0;
-  left: 0;
-  height: 2px;
+  left: 4px;
+  height: 3px;
   background-color: var(--ki);
+  border-radius: 2px;
   box-shadow: var(--brillo-ki);
 }
 
@@ -57,29 +46,13 @@
   }
 }
 
-/* Con más lugar van todas en un renglón: "Simple · Fase 1". */
 @media (min-width: 768px) {
   .category-filter {
-    display: flex;
-    justify-content: center;
-    gap: 22px;
+    gap: var(--espacio-4);
   }
 
   .category-filter-enlace {
-    flex-direction: row;
-  }
-
-  .category-filter-fase {
-    order: 0;
-  }
-
-  .category-filter-tamano {
-    font-size: 1em;
-    letter-spacing: inherit;
-  }
-
-  .category-filter-tamano::after {
-    content: '·';
-    margin-right: 0.4em;
+    padding: 0 var(--espacio-2);
+    letter-spacing: 1.5px;
   }
 }

@@ -1,6 +1,7 @@
 /* Mide el mismo alto con "Agregar" que con − y +: así nada se mueve al tocarlo. */
 .add-to-cart {
   display: flex;
+  flex-shrink: 0;
   width: 140px;
   min-height: 46px;
 }
@@ -9,13 +10,6 @@
 .add-to-cart .boton,
 .add-to-cart .quantity-selector {
   width: 100%;
-}
-
-/* En el celular son redondeados, como una píldora. */
-.add-to-cart .boton,
-.add-to-cart .quantity-selector,
-.add-to-cart .quantity-selector-boton {
-  border-radius: 23px;
 }
 
 .add-to-cart .boton {
@@ -27,21 +21,13 @@
 }
 
 /* Con más lugar ocupa todo el ancho y el texto va completo. */
-@media (min-width: 600px) {
+@media (min-width: 560px) {
   .add-to-cart {
     width: 100%;
   }
 
-  .add-to-cart .boton,
-  .add-to-cart .quantity-selector,
-  .add-to-cart .quantity-selector-boton {
-    border-radius: 10px;
-  }
-
   .add-to-cart .boton {
-    gap: 0.4em;
-    font-size: 0.85rem;
-    letter-spacing: 1.75px;
+    gap: 0.3em;
   }
 
   .add-to-cart-icono {

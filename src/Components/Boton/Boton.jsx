@@ -1,20 +1,24 @@
 import { Link } from 'react-router'
 import './Boton.css'
 
-// Botón amarillo de toda la página. Lo que va adentro llega como children.
+// Botón de toda la página. Lo que va adentro llega como children.
 // Con to es un enlace a otra página; sin to, un botón que ejecuta onClick.
+// variante: 'lleno' para la acción principal, 'borde' para las que se repiten.
 function Boton({
   to,
   type = 'button',
   disabled = false,
   autoFocus = false,
+  variante = 'lleno',
   etiqueta,
   onClick,
   children,
 }) {
+  const clase = `boton boton-${variante}`
+
   if (to) {
     return (
-      <Link className="boton" to={to}>
+      <Link className={clase} to={to}>
         {children}
       </Link>
     )
@@ -22,7 +26,7 @@ function Boton({
 
   return (
     <button
-      className="boton"
+      className={clase}
       type={type}
       disabled={disabled}
       autoFocus={autoFocus}
