@@ -1,8 +1,6 @@
 .search-bar {
   position: relative;
-  flex: 1 1 240px;
   min-width: 0;
-  max-width: 400px;
 }
 
 /* Oculta la etiqueta a la vista sin sacarla de la página:
@@ -32,7 +30,8 @@
   /* A la izquierda deja el lugar de la lupa. */
   padding: var(--espacio-2) var(--espacio-3) var(--espacio-2) 44px;
   background-color: var(--fondo-2);
-  border: 1px solid var(--texto-suave);
+  /* Más suave que el texto: acompaña sin competir con el título. */
+  border: 1px solid rgb(163 177 212 / 55%);
   border-radius: 24px;
   color: var(--texto);
   font: inherit;

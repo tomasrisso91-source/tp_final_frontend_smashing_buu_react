@@ -11,7 +11,7 @@ import QuantitySelector from '../QuantitySelector/QuantitySelector'
 import './ProductModal.css'
 
 // Ventana para elegir la fase y la cantidad antes de agregar una hamburguesa.
-// Muestra solo eso: la foto grande y los ingredientes ya están en la tarjeta.
+// Una sola foto, que cambia con la fase, y al lado lo que hay que decidir.
 // No decide cuándo se ve: la tarjeta la dibuja, y onCerrar le avisa que terminó.
 function ProductModal({ producto, onCerrar }) {
   const { agregarProducto } = useContext(CartContext)
@@ -33,9 +33,11 @@ function ProductModal({ producto, onCerrar }) {
     }
   }, [])
 
-  // Al cerrarse, el navegador avisa con onClose y ahí se llama a onCerrar.
+  // close devuelve el foco a la tarjeta y onCerrar saca la ventana de la página.
+  // Con Escape la cierra el navegador: para ese caso está onClose, más abajo.
   function cerrar() {
     dialogRef.current.close()
+    onCerrar()
   }
 
   function agregar() {
@@ -57,6 +59,9 @@ function ProductModal({ producto, onCerrar }) {
     // El tamaño (Simple, Doble o Triple) está guardado en la categoría.
     const { tamano } = categorias.find(({ id }) => id === fase.categoriaId)
 
+    // Cuánto más sale que la hamburguesa de la tarjeta.
+    const diferencia = fase.precio - producto.precio
+
     opciones.push(
       <OptionCard
         key={fase.id}
@@ -64,7 +69,7 @@ function ProductModal({ producto, onCerrar }) {
         valor={fase.id}
         elegida={fase.id === idElegido}
         titulo={tamano}
-        detalle={formatearPrecio(fase.precio)}
+        detalle={diferencia > 0 ? `+ ${formatearPrecio(diferencia)}` : 'Incluida'}
         onChange={(evento) => setIdElegido(evento.target.value)}
       />,
     )
@@ -79,40 +84,46 @@ function ProductModal({ producto, onCerrar }) {
       onClick={cerrarSiEsElFondo}
     >
       <div className="product-modal-contenido">
-        <div className="product-modal-cabeza">
-          {/* El alt va vacío porque el nombre está escrito al lado. */}
-          <img className="product-modal-foto" src={elegido.imagen} alt="" />
-          <div className="product-modal-datos">
-            <h2 className="product-modal-titulo" id="product-modal-titulo">
-              {elegido.nombre}
-            </h2>
-            <PattyInfo medallones={elegido.medallones} />
+        <img
+          className="product-modal-foto"
+          src={elegido.imagen}
+          alt={`Foto de ${elegido.nombre}`}
+        />
+        <button
+          className="product-modal-cerrar"
+          type="button"
+          onClick={cerrar}
+          aria-label="Cerrar"
+        >
+          <FaTimes aria-hidden="true" />
+        </button>
+
+        <div className="product-modal-datos">
+          <h2 className="product-modal-titulo" id="product-modal-titulo">
+            {elegido.nombre}
+          </h2>
+          <PattyInfo medallones={elegido.medallones} />
+          <p className="product-modal-ingredientes">{elegido.ingredientes}</p>
+
+          {/* En la fase más alta solo queda la elegida: no hay nada para subir. */}
+          {opciones.length > 1 && (
+            <fieldset className="product-modal-fases">
+              <legend className="product-modal-pregunta">Subí de fase</legend>
+              <div className="product-modal-opciones">{opciones}</div>
+            </fieldset>
+          )}
+
+          <div className="product-modal-pie">
+            <QuantitySelector
+              nombre={elegido.nombre}
+              cantidad={cantidad}
+              onRestar={() => setCantidad(cantidad - 1)}
+              onSumar={() => setCantidad(cantidad + 1)}
+            />
+            <Boton onClick={agregar}>
+              Agregar {formatearPrecio(elegido.precio * cantidad)}
+            </Boton>
           </div>
-          <button
-            className="product-modal-cerrar"
-            type="button"
-            onClick={cerrar}
-            aria-label="Cerrar"
-          >
-            <FaTimes aria-hidden="true" />
-          </button>
-        </div>
-
-        <fieldset className="product-modal-fases">
-          <legend className="product-modal-pregunta">Subí de fase</legend>
-          <div className="product-modal-opciones">{opciones}</div>
-        </fieldset>
-
-        <div className="product-modal-pie">
-          <QuantitySelector
-            nombre={elegido.nombre}
-            cantidad={cantidad}
-            onRestar={() => setCantidad(cantidad - 1)}
-            onSumar={() => setCantidad(cantidad + 1)}
-          />
-          <Boton onClick={agregar}>
-            Agregar {formatearPrecio(elegido.precio * cantidad)}
-          </Boton>
         </div>
       </div>
     </dialog>

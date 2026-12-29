@@ -51,12 +51,14 @@ function MenuScreen() {
       <Hero />
       {/* id="menu" es el destino del botón "Elegí tu burger" de la portada. */}
       <div className="menu-screen-encabezado" id="menu" ref={menuRef}>
-        <h2 className="menu-screen-titulo">{titulo}</h2>
+        <div className="menu-screen-textos">
+          <h2 className="menu-screen-titulo">{titulo}</h2>
+          {hayHamburguesas && (
+            <p className="menu-screen-nota">Todas las hamburguesas incluyen papas.</p>
+          )}
+        </div>
         <SearchBar valor={buscar} onCambiar={cambiarBusqueda} />
       </div>
-      {hayHamburguesas && (
-        <p className="menu-screen-nota">Todas las hamburguesas incluyen papas.</p>
-      )}
       {productosFiltrados.length === 0 ? (
         <EmptyMessage
           texto="No encontramos productos con ese filtro."

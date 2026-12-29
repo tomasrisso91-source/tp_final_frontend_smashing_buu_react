@@ -115,6 +115,8 @@
     /* Los renglones de arriba y abajo crecen igual: el texto queda centrado. */
     grid-template-rows: 1fr auto 1fr;
     gap: var(--espacio-3) var(--espacio-6);
+    /* Separa la portada del menú: son dos secciones distintas. */
+    margin-bottom: calc(2 * var(--espacio-6));
   }
 
   .hero-foto {
